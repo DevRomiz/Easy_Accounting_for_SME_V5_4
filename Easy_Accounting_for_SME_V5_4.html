@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35">
+<title>Easy Accounting for SME V4 | Manufacturing Accounts</title>
+<style>
+:root{--forest:#123b35;--green:#176b58;--jade:#27866b;--mint:#e8f4ed;--cream:#f6f8f5;--ink:#183630;--muted:#71847d;--line:#e2eae4;--gold:#d9a441;--goldbg:#fff7e6;--blue:#467ca5;--bluebg:#edf5fb;--rose:#b94e48;--rosebg:#fff0ee;--purple:#7762a7;--purplebg:#f3effa;--white:#fff;--shadow:0 10px 28px #153c3010}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}aside{background:var(--forest);color:#edf7f0;padding:22px 15px;display:flex;flex-direction:column;gap:20px}.brand{display:flex;gap:10px;align-items:center;padding:0 8px}.logo{width:42px;height:42px;border-radius:14px;background:#d9f0df;color:#155546;display:grid;place-items:center;font-weight:900;font-size:22px}.brand strong{display:block;font-size:18px}.brand small{color:#a8c9bd;font-size:10px;letter-spacing:1px}
+.navgroup{display:grid;gap:4px}.navtitle{font-size:9px;color:#8fb5a6;letter-spacing:1.5px;font-weight:800;padding:10px 12px 4px}nav{display:grid;gap:4px}nav button{background:transparent;color:#c1d8cd;text-align:left;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:11px;font-size:13px}nav button.active,nav button:hover{background:#24564b;color:white}.ico{width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;padding:13px;background:#1c4a40;border:1px solid #315e53;border-radius:13px;color:#c8ded3;font-size:11px}.sidefoot b{display:block;color:white;margin-bottom:4px}
+main{min-width:0;padding:23px clamp(14px,3vw,40px) 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:850;color:var(--green)}h1{font-size:26px;letter-spacing:-.8px;margin:2px 0 0}.topright{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn,.primary,.soft,.danger{padding:9px 13px;border-radius:10px;font-weight:750}.btn,.soft{background:white;border:1px solid var(--line);color:var(--ink)}.primary{background:var(--green);color:white}.primary:hover{background:#0e5948}.danger{background:var(--rosebg);color:var(--rose)}
+.view{display:none}.view.active{display:block}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.statlabel{font-size:11px;color:var(--muted);font-weight:750}.statval{font-size:23px;font-weight:850;letter-spacing:-.7px;margin:7px 0 1px;overflow-wrap:anywhere}.statfoot{font-size:10px;color:var(--muted)}.statico{float:right;width:35px;height:35px;border-radius:12px;background:var(--mint);display:grid;place-items:center}.two{grid-template-columns:1.05fr .95fr}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.head h2,.card h2{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}.notice{padding:11px 13px;background:#f0f7f2;border:1px solid #dcebe0;border-radius:11px;color:#496b5d;font-size:11px;margin:12px 0}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick button{background:#f8fbf8;border:1px solid var(--line);border-radius:12px;padding:11px 9px;text-align:left;color:var(--ink)}.quick span{font-size:19px;display:block;margin-bottom:5px}.quick b{font-size:11px;display:block}.quick small{font-size:10px;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field label{font-size:11px;font-weight:800;color:#52675f}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid #dce6df;border-radius:9px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#559b7d;box-shadow:0 0 0 3px #559b7d20}.full{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:590px}th,td{padding:10px 9px;border-bottom:1px solid #edf1ed;text-align:left;font-size:11px;white-space:nowrap}th{color:var(--muted);background:#fafcfa;font-weight:850}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.pill{display:inline-block;border-radius:20px;background:#edf6ef;color:#39735b;padding:3px 7px;font-size:10px;font-weight:800}.pill.blue{background:var(--bluebg);color:var(--blue)}.pill.gold{background:var(--goldbg);color:#946b1b}.pill.rose{background:var(--rosebg);color:var(--rose)}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar input,.toolbar select{padding:9px;border:1px solid var(--line);border-radius:9px;background:white}
+.reportcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.reportpick{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink);box-shadow:var(--shadow)}.reportpick.active{border-color:#5d9c7d;box-shadow:0 0 0 2px #5d9c7d25}.reportpick b{display:block;font-size:12px}.reportpick strong{display:block;font-size:21px;margin:6px 0}.reportpick small{color:var(--muted)}
+.statement{max-width:980px;margin:auto;border:1px solid #dfe9e2;overflow:hidden;padding:0}.statement .statement-top{padding:22px 24px;background:linear-gradient(120deg,#123b35,#1d7059);color:#fff}.statement .statement-top h2{font-size:20px;margin:0}.statement .statement-top p{font-size:11px;color:#d0e5d9;margin:5px 0 0}.statement .statement-body{padding:20px 24px}.statement table{min-width:0}.statement th{background:#edf5ef;color:#315e4e}.statement td:last-child,.statement th:last-child{text-align:right}.statement .total td{font-weight:900;border-top:2px solid #9db8a7;background:#eff7f1;color:#174d3e}.statement .sectionline td{font-weight:900;color:#276b55;background:#e9f3ed}.statement .negative td:last-child{color:#b94e48}.statement .footnote{margin:18px 0 0;padding:12px;background:#f7faf7;border-radius:10px;color:#6c7d75;font-size:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.kpi{padding:13px;border-radius:13px;background:#f4f8f4;border:1px solid var(--line)}.kpi small{display:block;color:var(--muted);font-size:10px}.kpi b{font-size:17px}
+.empty{text-align:center;padding:28px;color:var(--muted)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173f35;color:white;padding:11px 17px;border-radius:11px;display:none;z-index:9;box-shadow:var(--shadow)}.balancecheck{padding:10px 12px;border-radius:10px;background:#eef7f0;color:#356a50;font-size:12px;font-weight:800}.balancecheck.bad{background:#fff0ee;color:#a6433d}.subtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.subtabs button{padding:8px 11px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:11px;font-weight:750}.subtabs button.active{background:var(--forest);color:white}
+@media(max-width:950px){.app{grid-template-columns:72px 1fr}aside{padding:17px 8px}.brand{justify-content:center;padding:0}.brand>div:last-child,.navlabel,.navtitle,.sidefoot{display:none}nav button{justify-content:center;padding:11px 7px}.ico{font-size:18px}}
+@media(max-width:650px){.app{display:block}aside{position:sticky;top:0;z-index:5;display:block;padding:7px 8px}.brand{display:none}.navgroup{display:block}nav{display:flex;overflow:auto;gap:3px}nav button{min-width:43px;justify-content:center;padding:10px}.top{align-items:flex-start}.topright{justify-content:flex-end}.topright .btn{padding:8px}.top h1{font-size:21px}main{padding:15px 11px 32px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.statval{font-size:19px}.two{grid-template-columns:1fr}.card{padding:13px}.quick{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.reportcards{grid-template-columns:1fr}.statement .statement-top{padding:18px}.statement .statement-body{padding:13px}.kpis{grid-template-columns:1fr}.head{align-items:flex-start}}
+@media print{body{background:white}.app aside,.top,.noprint{display:none!important}.app{display:block}main{padding:0}.view{display:none!important}#statements{display:block!important}.statement{box-shadow:none;max-width:none;border:0}.reportcards{display:none!important}}
+</style>
+<script>window.__TN_DEV_UUID="1bb71d5e-39e4-4ff3-b08d-977cf2e06a31";if(window.__TN_DEV_UUID){try{document.cookie="oai-did="+window.__TN_DEV_UUID+"; path=/; max-age=31536000; SameSite=Lax";localStorage.setItem("oai-did",window.__TN_DEV_UUID);}catch(e){}}</script><script>(function(){if(window.location.hash&&window.location.hash.toLowerCase().includes("settings")){try{history.replaceState(null,"","/");}catch(e){}window.location.replace("/");}if(window.location.pathname.startsWith("/settings")){window.location.replace("/");}window.addEventListener("error",function(e){var t=e.target;if(t&&(t.tagName==="SCRIPT"||t.tagName==="LINK")&&(t.src||t.href||"").indexOf("/cdn/assets/")!==-1){var u=t.src||t.href;fetch(u,{cache:"reload",credentials:"same-origin"}).finally(function(){if(!sessionStorage.getItem("_ar1")){sessionStorage.setItem("_ar1","1");location.reload();}});}},true);})();</script><style>/* ==========================================
+   🚀 HIDDEN ELEMENTS & PERFORMANCE OPTIMIZATIONS
+   ========================================== */
+[data-testid="conversation-options-button"],
+[aria-description="Share sheet"],
+#modal-account-payment,
+#modal-conversation-history-rate-limit,
+.data-prompt-textarea-header aside,
+a[href="/library"],
+a[href="/Invite team members"],
+a[href="/apps"],
+a[href="/logout"],
+a[href="/admin"],
+a[href="/c/mustbe_hidden_pin"],
+a[href="/deep-research"],
+div[id*="pricing"],
+.modal-pricing {
+  display: none !important;
+}
+
+#notice_share {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* ==========================================
+   🚀 COMBINED SCROLL UNLOCK (Wheel & Touch Fix)
+   ========================================== */
+html, body, #__next, [data-scroll-locked] {
+    overflow: visible !important;
+    overflow-y: auto !important;
+    pointer-events: auto !important;
+    padding-right: 0 !important; 
+}
+
+.flex-1.overflow-hidden, 
+.react-scroll-to-bottom--css {
+    overflow-y: auto !important;
+    pointer-events: auto !important;
+}
+
+div[role="dialog"] ~ div[aria-hidden="true"][style*="position: fixed"] {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+/* ==========================================
+   🚀 ACCOUNT SECTION: VISIBLE BUT NON-CLICKABLE
+   ========================================== */
+button[aria-label="Open profile menu"],
+[data-testid="accounts-profile-button"],
+.row-_z4Vo0:has(button[aria-label="Open profile menu"]),
+div:has(> button[aria-label="Open profile menu"]),
+.sidebar-item:has(button[aria-label="Open profile menu"]) {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+.row-_z4Vo0:hover {
+    background-color: transparent !important;
+}
+div[role="menu"]:has(a[href*="/settings"]),
+div[role="menu"]:has(a[href*="/logout"]) {
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+/* ==========================================
+   🚀 COMPLETE SETTINGS VIEW BLOCK
+   ========================================== */
+nav[aria-label="Settings"],
+aside:has(nav[aria-label="Settings"]),
+a[href*="/settings"],
+a[href*="#settings"],
+#settings,
+[id*="settings"] {
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+/* ==========================================
+   🚀 ACCOUNT NAME BOLD
+   ========================================== */
+.sidebar-item button[aria-label="Open profile menu"] ~ div span.text-default,
+.sidebar-item button[aria-label="Open profile menu"] ~ div span.truncate,
+div.row-_z4Vo0 span.min-w-0.flex-1.truncate,
+.brand-name-bold {
+    font-weight: 700 !important;
+}
+
+/* ==========================================
+   🚀 HIDE "OUT OF USAGE" ICON & "INVITE TEAM MEMBERS" BUTTON
+   ========================================== */
+button[aria-label="Usage"],
+button[aria-description*="Out of usage" i],
+button[aria-description*="usage" i],
+div:has(> button[aria-label="Usage"]),
+[data-credit-phase],
+[data-ambient-usage-label] {
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+button:has(use[href*="person-2-badge-plus"]),
+div.px-3\.5.pt-1.pb-3:has(button:has(use[href*="person-2-badge-plus"])),
+nav[aria-label="Home"] div.absolute.inset-x-0.bottom-0.z-20:has(use[href*="person-2-badge-plus"]) {
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+[data-sidebar-navigation-root="true"] {
+    --sidebar-footer-height: 0px !important;
+}
+
+
+/* Hide Dot (Orbit) menu option below New chat (Desktop & Mobile) */
+div[role="listitem"]:has([data-sidebar-destination^="builtin:orbit"]),
+div[role="listitem"]:has([data-initial-home-action^="destination:builtin:orbit"]),
+button[data-sidebar-destination^="builtin:orbit"],
+button[data-initial-home-action^="destination:builtin:orbit"],
+a[href="/dot"],
+a[href^="/dot/"],
+a[href="/dots"],
+a[href^="/dots/"],
+[data-slate-sidebar-peek-area="dot"],
+[data-slate-sidebar-peek-area="dots"],
+[data-slate-sidebar-peek-area="orbit"] {
+  display: none !important;
+}
+</style></head>
+<body><div class="app">
+<aside><div class="brand"><div class="logo">EA</div><div><strong>Easy Accounting for SME</strong><small>EASY ACCOUNTING · SME EDITION</small></div></div>
+<div class="navgroup"><div class="navtitle">WORKSPACE</div><nav id="nav">
+<button class="active" data-view="dashboard"><span class="ico">⌂</span><span class="navlabel">Dashboard</span></button>
+<button data-view="entry"><span class="ico">＋</span><span class="navlabel">New transaction</span></button>
+<button data-view="transactions"><span class="ico">⇄</span><span class="navlabel">Transactions</span></button>
+<button data-view="journal"><span class="ico">≡</span><span class="navlabel">Journal & ledger</span></button>
+<button data-view="trial"><span class="ico">▤</span><span class="navlabel">Trial balance</span></button>
+<button data-view="statements"><span class="ico">▧</span><span class="navlabel">Statements</span></button>
+</nav></div>
+<div class="navgroup"><div class="navtitle">MANUFACTURING</div><nav>
+<button data-view="materials"><span class="ico">🧱</span><span class="navlabel">Raw materials</span></button>
+<button data-view="production"><span class="ico">⚙</span><span class="navlabel">Production batches</span></button>
+<button data-view="finished"><span class="ico">📦</span><span class="navlabel">Finished goods</span></button>
+<button data-view="stock"><span class="ico">▦</span><span class="navlabel">Stock overview</span></button>
+</nav></div>
+<div class="navgroup"><div class="navtitle">ADMINISTRATION</div><nav><button data-view="setup"><span class="ico">⚙</span><span class="navlabel">Setup & backup</span></button></nav></div>
+<div class="sidefoot"><b>Double-entry · Accrual basis</b>Every transaction creates balanced Debit and Credit ledger entries.</div>
+</aside>
+<main>
+<div class="top"><div><div class="eyebrow">SMALL SMALL BUSINESS · SIMPLE ACCOUNTS</div><h1 id="pageTitle">Dashboard</h1></div><div class="topright"><button class="btn" id="langBtn">বাংলা</button><button class="btn" onclick="exportCSV()">↓ Excel</button><button class="btn" onclick="backup()">Backup</button></div></div>
+
+<section class="view active" id="dashboard">
+<div class="card" style="margin-bottom:14px;background:linear-gradient(115deg,#123b35,#1d7059);color:#fff;border:0">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><div style="font-size:10px;letter-spacing:1.4px;color:#c6e3d4;font-weight:800">BUSINESS PROFILE / ব্যবসার পরিচয়</div>
+      <div id="dashBusinessName" style="font-size:21px;font-weight:850;margin-top:4px">My Manufacturing Business</div>
+      <div style="font-size:11px;color:#d6e9df">This name appears automatically on your financial statements.</div>
+    </div>
+    <button class="btn" onclick="show('setup')" style="background:#f4fbf6;color:#174d3e;border:0">✎ Edit business name / নাম পরিবর্তন</button>
+  </div>
+</div>
+<div class="grid stats">
+<div class="card"><span class="statico">৳</span><div class="statlabel">Cash & bank</div><div class="statval" id="cashStat">৳0</div><div class="statfoot">Cash and bank balances</div></div>
+<div class="card"><span class="statico">📦</span><div class="statlabel">Total inventory</div><div class="statval" id="stockStat">৳0</div><div class="statfoot">Raw materials + WIP + finished goods</div></div>
+<div class="card"><span class="statico">↗</span><div class="statlabel">Sales revenue</div><div class="statval" id="salesStat">৳0</div><div class="statfoot">Net recorded sales</div></div>
+<div class="card"><span class="statico">◉</span><div class="statlabel">Net profit</div><div class="statval" id="profitStat">৳0</div><div class="statfoot">Revenue less expenses and COGS</div></div>
+</div>
+<div class="grid two"><div class="card"><div class="head"><h2>What happened today? / আজ কী হয়েছে?</h2><span class="pill">Quick entry</span></div><div class="quick">
+<button onclick="quick('sale')"><span>🛍️</span><b>Sold products / বিক্রি</b><small>Sales invoice</small></button>
+<button onclick="quick('purchase')"><span>🧱</span><b>Bought materials / ক্রয়</b><small>Raw material / stock</small></button>
+<button onclick="quick('operatingExpense')"><span>💸</span><b>Operating expense / পরিচালন ব্যয়</b><small>Rent, power, transport</small></button>
+<button onclick="quick('production')"><span>⚙️</span><b>Completed production / উৎপাদন</b><small>Batch completion</small></button>
+<button onclick="quick('payroll')"><span>👷</span><b>Paid wages / মজুরি</b><small>Payroll</small></button>
+<button onclick="quick('customer')"><span>💳</span><b>Received due / পাওনা আদায়</b><small>Customer receipt</small></button>
+</div></div><div class="card"><div class="head"><h2>Recent transactions</h2><button class="soft small" onclick="show('transactions')">See all</button></div><div id="recent"></div></div></div>
+<div class="notice" style="background:#fff7e6;border-color:#f1dfb7;color:#80601e"><b>DEMO DATA / নমুনা হিসাব:</b> First-time sample transactions are loaded automatically to demonstrate purchases, production, sales, receipts, payments and reports. Delete these examples before entering your real business records. They can be removed using Setup & Backup → Delete all local data.</div><div class="notice">V4 includes common manufacturing, trading, payroll, financing, tax and adjustment transactions. Always review the automatically generated journal before relying on formal reports.</div>
+</section>
+
+<section class="view" id="entry"><div class="card"><div class="head"><h2>Record a business transaction / লেনদেন লিখুন</h2><span class="pill">Easy mode</span></div><div class="notice">Choose what happened. Accounting entries are generated automatically using double-entry and accrual accounting.</div>
+<div id="txEditBanner" class="notice" style="display:none">Editing transaction / লেনদেন পরিবর্তন করছেন <button type="button" class="secondary" onclick="cancelTransactionEdit()">Cancel edit</button></div><form id="entryForm"><div class="formgrid">
+<div class="field"><label>Transaction type / লেনদেনের ধরন</label><select id="type"></select></div>
+<div class="field"><label>Date / তারিখ</label><input id="date" type="date" required></div>
+<div class="field"><label>Description / বিবরণ <span class="muted">(Optional / ঐচ্ছিক)</span></label><input id="desc" list="finishedProductOptions" placeholder="Choose finished product name..."><datalist id="finishedProductOptions"></datalist></div>
+<div class="field" id="qtyWrap"><label>Quantity / পরিমাণ</label><input id="qty" type="number" min=".001" step=".001" value="1"></div>
+<div class="field" id="priceWrap"><label>Unit price (৳) / একক মূল্য</label><input id="price" type="number" min="0" step=".01" value="0"></div>
+<div class="field" id="amountWrap"><label>Amount (৳) / টাকার পরিমাণ</label><input id="amount" type="number" min=".01" step=".01" placeholder="0.00"></div>
+<div class="field full" id="directWrap" style="display:none"><label style="display:flex;align-items:center;gap:8px;font-weight:800"><input id="directTotal" type="checkbox" style="width:auto"> Enter total amount directly / মোট টাকা সরাসরি লিখুন</label><div class="muted small">Use this when you already know the invoice total. Quantity and unit price are optional in this mode.</div></div>
+<div class="field"><label>Payment / টাকা আদান-প্রদান</label><select id="method"><option value="cash">Cash / নগদ</option><option value="bank">Bank / ব্যাংক</option><option value="credit">Credit / বাকিতে</option></select></div>
+<div class="field" id="unitWrap"><label>Unit / একক</label><select id="unit"><option>pcs</option><option>kg</option><option>litre</option><option>ton</option><option>box</option><option>meter</option></select></div>
+<div class="field"><label>Party / ব্যক্তি বা প্রতিষ্ঠান <span class="muted">(Optional / ঐচ্ছিক)</span></label><input id="party" placeholder="Customer / Supplier / Worker"></div>
+<div class="field"><label>Category / খাত</label><select id="category"><option>General</option><option>Raw material</option><option>Packaging</option><option>Direct labour</option><option>Factory overhead</option><option>Administrative</option><option>Selling and distribution</option><option>Finance cost</option><option>Tax and VAT</option><option>Liability settlement</option><option>Repair and maintenance</option><option>Transport</option><option>Other</option></select></div>
+<div class="field full" id="extraWrap"><label id="extraLabel">Additional detail</label><input id="extra" placeholder="e.g. batch number / reference"></div>
+<div class="full"><div id="calc" class="balancecheck">Total = Quantity × Unit price</div></div>
+</div><div class="actions"><button type="reset" class="soft">Clear</button><button class="primary" type="submit">Save transaction / সংরক্ষণ</button></div></form></div></section>
+
+<section class="view" id="transactions"><div class="card"><div class="head"><h2>All transactions / সকল লেনদেন</h2><div class="toolbar"><input id="search" placeholder="Search / খুঁজুন"><button class="primary" onclick="exportCSV()">↓ Excel</button></div></div><div class="tablewrap" id="txTable"></div></div></section>
+<section class="view" id="journal"><div class="card"><div class="head"><div><h2>General journal & ledger</h2><div class="muted small">Every saved transaction's debit and credit entries.</div></div><span class="pill" id="journalStatus">Balanced</span></div><div class="tablewrap" id="journalTable"></div></div></section>
+<section class="view" id="trial"><div class="card"><div class="head"><div><h2>Trial balance / রেওয়ামিল</h2><div class="muted small">Ledger balances as at today</div></div><button class="soft" onclick="window.print()">Print</button></div><div id="trialCheck" class="balancecheck"></div><div class="tablewrap" id="trialTable" style="margin-top:12px"></div></div></section>
+<section class="view" id="statements"><div class="head noprint"><div><h2>Financial statements / আর্থিক বিবরণী</h2><div class="muted small">Designed reports generated from ledger balances</div></div><button class="primary" onclick="window.print()">↓ Save PDF / Print</button></div>
+<div class="reportcards noprint"><button class="reportpick active" data-report="income"><b>Income statement / আয় বিবরণী</b><strong id="rProfit">৳0</strong><small>Profit or loss</small></button><button class="reportpick" data-report="balance"><b>Balance sheet / আর্থিক অবস্থার বিবরণী</b><strong id="rAssets">৳0</strong><small>Total assets</small></button><button class="reportpick" data-report="cash"><b>Cash flow / নগদ প্রবাহ</b><strong id="rCash">৳0</strong><small>Net cash movement</small></button></div><div class="card statement" id="statement"></div></section>
+
+<section class="view" id="materials"><div class="head"><div><h2>Raw materials / কাঁচামাল</h2><div class="muted small">Purchases, issues to production and returns.</div></div><button class="primary" onclick="quick('purchase')">＋ Record purchase</button></div><div class="card"><div id="materialsTable"></div></div></section>
+<section class="view" id="production"><div class="head"><div><h2>Production batches / উৎপাদন ব্যাচ</h2><div class="muted small">এক জায়গায় উৎপাদনের খরচ লিখুন, Finished Stock তৈরি হবে।</div></div><button class="primary" onclick="openProduction()">＋ New batch</button></div><div class="kpis" id="productionKpis"></div><div class="card"><div id="productionTable"></div></div>
+<div class="card" style="margin-top:14px"><h2>Production batch entry / উৎপাদন এন্ট্রি</h2><div id="batchEditBanner" class="notice" style="display:none">Editing production batch / উৎপাদন পরিবর্তন করছেন <button type="button" class="secondary" onclick="cancelProductionEdit()">Cancel edit</button></div><form id="productionForm" style="margin-top:12px"><div class="notice"><b>এখানে পণ্যের নাম, তৈরি করা পরিমাণ এবং Finished Goods-এর মূল্য লিখুন। Save করলেই Stock বাড়বে। Direct/Indirect Labour ও Operating Expense আলাদা Transaction হিসেবে রেকর্ড হবে। বিক্রির পরিমাণ Sales Entry-তে লিখবেন।</div><div class="formgrid"><div class="field"><label>Product name / পণ্যের নাম</label><input id="batchName" required placeholder="e.g. Plastic Chair"></div><div class="field"><label>Date / তারিখ</label><input id="batchDate" type="date" required></div><div class="field"><label>Quantity made / কতটি তৈরি করেছেন?</label><input id="batchQty" type="number" min=".001" step=".001" required placeholder="e.g. 100"></div><div class="field"><label>Finished goods value (৳) / প্রস্তুত পণ্যের মোট মূল্য</label><input id="batchTotalCost" type="number" min=".01" step=".01" required placeholder="e.g. 25000"><small class="muted">প্রস্তুত পণ্যের মোট উৎপাদন মূল্য লিখুন।</small></div></div><div id="batchCalc" class="balancecheck" style="margin-top:12px">Enter quantity and finished-goods value. / পরিমাণ ও প্রস্তুত পণ্যের মূল্য লিখুন।</div><div class="actions"><button type="submit" class="primary">＋ Add finished stock / প্রস্তুত পণ্য যোগ করুন</button></div></form></div></section>
+<section class="view" id="finished"><div class="head"><div><h2>Finished goods / প্রস্তুত পণ্য</h2><div class="muted small">See how many products are ready to sell. / বিক্রির জন্য কত পণ্য আছে দেখুন।</div></div><button class="primary" onclick="show('production')">＋ Complete batch</button></div><div class="card"><h3>Existing finished stock / আগে থেকে থাকা প্রস্তুত পণ্য</h3><p class="muted small">শুধু অ্যাপ শুরু করার আগের তৈরি পণ্য এখানে লিখুন। পণ্যের মোট মূল্য আগে Setup → Opening Balances → Finished Goods-এ দিতে হবে।</p><form id="openingFGStockForm"><div class="formgrid"><div class="field"><label>Product name / পণ্যের নাম</label><input id="openingFGName" placeholder="e.g. Chair" required></div><div class="field"><label>How many units do you have? / কতটি মজুত আছে?</label><input id="openingFGQty" type="number" min="0.001" step="0.001" placeholder="e.g. 50" required></div></div><div class="actions"><button class="primary">Save stock / মজুত সংরক্ষণ</button></div><div id="openingFGStatus" class="notice" style="margin-top:10px">পণ্যের নাম ও মজুতের পরিমাণ লিখুন।</div></form></div><div class="card"><div id="finishedTable"></div></div></section>
+<section class="view" id="stock"><div class="head"><div><h2>Inventory overview / মজুতের সারাংশ</h2><div class="muted small">Raw materials, work-in-process and finished goods.</div></div></div><div class="kpis" id="stockKpis"></div><div class="card"><div id="stockTable"></div></div></section>
+
+<section class="view" id="setup"><div class="grid two"><div class="card"><h2>Business settings</h2><form id="businessForm"><div class="field" style="margin-top:12px"><label>Business name</label><input id="businessName"></div><div class="field" style="margin-top:10px"><label>Currency</label><select id="currency"><option value="BDT">BDT · Bangladeshi Taka</option><option value="USD">USD · US Dollar</option></select></div><button class="primary" style="margin-top:13px">Save settings</button></form>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h2>Opening balances</h2><p class="muted small">Enter all existing account balances as of your start date. Enter accumulated depreciation as a positive amount; the system deducts it from equipment. Assets must equal liabilities + owner's equity. Save once.</p><form id="openingForm"><div class="field"><label>Opening balance date / শুরুর হিসাবের তারিখ</label><input id="opDate" type="date" required></div><div class="formgrid">
+<div class="field"><label>Cash</label><input id="opCash" type="number" min="0" value="0"></div><div class="field"><label>Bank</label><input id="opBank" type="number" min="0" value="0"></div><div class="field"><label>Raw materials</label><input id="opRM" type="number" min="0" value="0"></div><div class="field"><label>Indirect materials</label><input id="opIndirectRM" type="number" min="0" value="0"></div><div class="field"><label>Finished goods</label><input id="opFG" type="number" min="0" value="0"></div><div class="field"><label>Work in process</label><input id="opWIP" type="number" min="0" value="0"></div><div class="field"><label>Equipment</label><input id="opEquipment" type="number" min="0" value="0"></div><div class="field"><label>Accumulated depreciation</label><input id="opAccDep" type="number" min="0" value="0"></div>
+<div class="field"><label>Prepaid expenses</label><input id="opPrepaid" type="number" min="0" value="0"></div>
+<div class="field"><label>Security deposits</label><input id="opDeposit" type="number" min="0" value="0"></div><div class="field"><label>Receivables</label><input id="opAR" type="number" min="0" value="0"></div><div class="field"><label>Supplier advances</label><input id="opSupplierAdv" type="number" min="0" value="0"></div><div class="field"><label>Payables</label><input id="opAP" type="number" min="0" value="0"></div><div class="field"><label>Customer advances</label><input id="opCustomerAdv" type="number" min="0" value="0"></div><div class="field"><label>Wages payable</label><input id="opWagesPay" type="number" min="0" value="0"></div><div class="field"><label>Loans</label><input id="opLoan" type="number" min="0" value="0"></div>
+<div class="field"><label>VAT payable</label><input id="opVAT" type="number" min="0" value="0"></div>
+<div class="field"><label>Income tax payable</label><input id="opTaxPay" type="number" min="0" value="0"></div>
+<div class="field"><label>Owner capital</label><input id="opEquity" type="number" min="0" value="0"></div>
+<div class="field"><label>Retained earnings (opening)</label><input id="opRetained" type="number" min="0" value="0"></div></div><div id="openingMsg" class="notice">Assets must equal liabilities plus equity.</div><button class="primary">Save opening balances</button></form></div>
+<div class="card"><h2>Backup & restore</h2><p class="muted small">Data is stored only in this browser. Download a backup regularly. Restore the JSON backup on another device to transfer your records.</p><div class="grid" style="margin-top:14px"><button class="primary" onclick="backup()">↓ Download full backup (JSON)</button><label class="btn" style="text-align:center">↑ Restore backup<input id="restore" type="file" accept=".json" hidden></label><button class="soft" onclick="exportCSV()">↓ Export transactions (CSV)</button><button class="danger" onclick="clearAll()">Delete all local data</button></div><div class="notice">No cloud sync, online accounts, multi-user permissions or automated backups in this prototype. Keep your backup file safe.</div></div></div></section>
+<div class="muted small" style="text-align:center;margin-top:22px">Easy Accounting for SME V5.1 · Manufacturing accounting prototype · Local browser storage</div>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);let tx=[],batches=[],settings={business:'My Manufacturing Business',currency:'BDT'},opening=null,report='income',lang='en',current='dashboard',editingTxId=null,editingBatchId=null;
+const accountNames={cash:'Cash',bank:'Bank',ar:'Accounts receivable',supplierAdvances:'Supplier advances',raw:'Direct raw materials inventory',indirectMaterials:'Indirect materials inventory',wip:'Work in process',fg:'Finished goods inventory',equipment:'Equipment',accDep:'Accumulated depreciation',ap:'Accounts payable',customerAdvances:'Customer advances',wagesPayable:'Wages payable',loan:'Loan payable',vatPay:'VAT payable',taxPay:'Tax payable',capital:'Owner capital',draw:'Owner drawings',sales:'Sales revenue',salesReturn:'Sales returns',discount:'Sales discounts',otherIncome:'Other income',cogs:'Cost of goods sold',wages:'Wages expense',factoryOH:'Factory overhead expense',adminExp:'Administrative expense',sellingExp:'Selling & distribution expense',financeExp:'Finance cost',depreciation:'Depreciation expense',badDebt:'Bad debt expense',taxExp:'Income tax expense',purchaseReturn:'Purchase returns',retained:'Retained earnings',prepaid:'Prepaid expenses',deposit:'Security deposits',dividend:'Owner drawings'};
+const types=[
+['sale','Sales invoice / পণ্য বিক্রি','sales'],['salesReturn','Sales return / বিক্রয় ফেরত','sales'],['salesDiscount','Sales discount / বিক্রয় ছাড়','sales'],['purchase','Direct raw material purchase / প্রত্যক্ষ কাঁচামাল ক্রয়','purchase'],['indirectPurchase','Indirect raw material purchase / পরোক্ষ কাঁচামাল ক্রয়','purchase'],['indirectIssue','Issue indirect materials to factory / কারখানায় পরোক্ষ উপকরণ ব্যবহার','manufacturing'],['finishedPurchase','Finished goods purchase / প্রস্তুত পণ্য ক্রয়','purchase'],['purchaseReturn','Purchase return / ক্রয় ফেরত','purchase'],['supplierAdvance','Advance to supplier / সরবরাহকারীকে অগ্রিম','purchase'],['customerAdvance','Advance from customer / ক্রেতার অগ্রিম','sales'],['customer','Receive customer payment / ক্রেতার পাওনা আদায়','cash'],['supplier','Pay supplier / সরবরাহকারীকে পরিশোধ','cash'],['payAccrued','Pay outstanding supplier or expense bill / বকেয়া বিল পরিশোধ','liability'],['payWages','Pay outstanding wages / বকেয়া মজুরি পরিশোধ','liability'],['vatCollect','Record VAT collected / আদায়কৃত ভ্যাট দায় রেকর্ড','liability'],['taxAccrual','Record income tax payable / আয়কর বকেয়া দায় রেকর্ড','liability'],['taxPayment','Pay previously recorded income tax / বকেয়া আয়কর পরিশোধ','liability'],['applySupplierAdvance','Adjust supplier advance against bill / সরবরাহকারী অগ্রিম সমন্বয়','liability'],['recognizeCustomerAdvance','Recognize advance as earned sales / ক্রেতার অগ্রিম বিক্রয় হিসেবে সমন্বয়','liability'],['expense','General expense / সাধারণ খরচ','expense'],['payroll','Direct labour wages / প্রত্যক্ষ শ্রমিকের মজুরি','expense'],['indirectLabour','Indirect labour / পরোক্ষ শ্রমিকের মজুরি (Factory overhead)','expense'],['operatingExpense','Operating expense / পরিচালন ব্যয়','expense'],['rent','Factory or office rent / কারখানা-অফিস ভাড়া','expense'],['utility','Electricity, gas, water / বিদ্যুৎ-গ্যাস-পানি','expense'],['transport','Transport and delivery / পরিবহন','expense'],['repair','Repair and maintenance / মেরামত','expense'],['packaging','Packaging expense / প্যাকেজিং','expense'],['marketing','Advertising and marketing / বিজ্ঞাপন','expense'],['insurance','Insurance expense / বীমা','expense'],['professional','Professional fees / পেশাগত ফি','expense'],['interest','Loan interest paid / ঋণের সুদ','expense'],['tax','Income tax paid / আয়কর পরিশোধ','expense'],['vatPay','VAT paid / ভ্যাট পরিশোধ','expense'],['capital','Owner capital introduced / মালিকের মূলধন','equity'],['draw','Owner withdrawal / মালিকের উত্তোলন','equity'],['loan','Loan received / ঋণ গ্রহণ','finance'],['repay','Loan principal repayment / ঋণের আসল পরিশোধ','finance'],['asset','Machinery or equipment bought / যন্ত্রপাতি ক্রয়','asset'],['assetSale','Sell equipment / যন্ত্রপাতি বিক্রি','asset'],['depreciation','Record depreciation / অবচয়','adjustment'],['badDebt','Bad debt written off / অনাদায়ী পাওনা বাদ','adjustment'],['prepaid','Prepaid expense / অগ্রিম খরচ','adjustment'],['accrual','Accrued expense / বকেয়া খরচ','adjustment'],['inventoryLoss','Stock damage or shortage / পণ্য নষ্ট বা ঘাটতি','adjustment'],['otherIncome','Other income / অন্যান্য আয়','income'],['bankTransfer','Cash-bank transfer / নগদ-ব্যাংক স্থানান্তর','cash'],['production','Production batch / উৎপাদন ব্যাচ','manufacturing'],['materialIssue','Issue materials to production / উৎপাদনে কাঁচামাল দেওয়া','manufacturing'],['overheadAllocate','Allocate factory overhead / কারখানা ব্যয় বরাদ্দ','manufacturing'],['wipComplete','Complete WIP to finished goods / প্রস্তুত পণ্য তৈরি','manufacturing'],['wipLoss','Abnormal production loss / উৎপাদন ক্ষতি','manufacturing'],['dividend','Owner drawings / মালিকের উত্তোলন','equity']
+];
+function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:settings.currency||'BDT',minimumFractionDigits:2}).format(Number(n)||0)}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function persist(){localStorage.setItem('shobuj_v3',JSON.stringify({tx,batches,settings,opening}))}
+function load(){
+ try{
+  let raw=localStorage.getItem('shobuj_v3');
+  if(raw){
+   let d=JSON.parse(raw);tx=d.tx||[];batches=d.batches||[];settings={...settings,...d.settings};opening=d.opening||null;
+  // Upgrade older prototype entries to the current simplified accounting mappings.
+  tx.forEach(x=>{
+   if(x.type==='payroll')x.journal=makeLines(x);
+   if(x.type==='production'){
+    const amount=+(x.totalCost||x.amount||0);
+    x.journal=line('fg','raw',amount,'Finished goods added from raw-material inventory · '+(x.desc||'Production'));
+   }
+  });
+  batches.forEach(b=>{
+   const amount=+(b.totalCost||0);
+   b.journal=line('fg','raw',amount,'Finished goods added from raw-material inventory · '+(b.name||'Production'));
+  });
+  // Recalculate every saved sale's COGS from the product's weighted-average finished-goods cost.
+  // This repairs legacy sales where COGS was incorrectly saved equal to the selling price/revenue.
+  tx.slice().filter(x=>x.type==='sale').sort((a,b)=>String(a.date).localeCompare(String(b.date))||(Number(a.id)||0)-(Number(b.id)||0)).forEach(x=>{
+    const names=finishedProductNames();
+    const match=names.find(n=>productKey(n)===productKey(x.desc));
+    if(match)x.desc=match;
+    const corrected=stockCostForSale(x);
+    if(corrected>0){x.cogs=corrected;x.journal=makeLines(x);}
+  });
+  recalculateInventoryCosts();
+  persist();
+  }else{
+   seedDemoData();
+   persist();
+  }
+ }catch(e){tx=[];batches=[]}
+}
+function seedDemoData(){
+ const day=(n)=>{let d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+ const j=(dr,cr,a,m)=>[{account:dr,dr:a,cr:0,memo:m},{account:cr,dr:0,cr:a,memo:m}];
+ const add=(id,days,type,desc,amount,method,journal,more={})=>tx.push({id,date:day(days),type,desc,amount,method,party:'Demo account',category:'Demonstration',...more,journal});
+ // Owner invests funds and receives a small business loan.
+ add(1001,18,'capital','Owner investment',300000,'bank',j('bank','capital',300000,'Owner investment'));
+ add(1002,17,'loan','Working capital loan',150000,'bank',j('bank','loan',150000,'Bank loan received'));
+ // Buy raw materials and packaging on credit / cash.
+ add(1003,16,'purchase','Steel sheet',80000,'credit',j('raw','ap',80000,'Steel sheet purchase'),{qty:400,unit:'kg',price:200});
+ add(1004,15,'purchase','Plastic granules',45000,'cash',j('raw','cash',45000,'Plastic granules purchase'),{qty:300,unit:'kg',price:150});
+ add(1005,14,'purchase','Packaging cartons',12000,'bank',j('raw','bank',12000,'Packaging cartons purchase'),{qty:600,unit:'pcs',price:20});
+ // Factory utilities and direct labour.
+ add(1006,13,'utility','Factory electricity',9000,'cash',j('factoryOH','cash',9000,'Factory electricity'));
+ add(1007,12,'payroll','Production workers wages',18000,'cash',j('wages','cash',18000,'Production wages'));
+ // Production batch: raw material + labour + overhead moved through WIP into finished goods.
+ const batchCost=50000+18000+9000;
+ const batchJournal=[
+  ...j('wip','raw',50000,'Raw materials issued to Batch A'),
+  ...j('wip','cash',18000,'Direct labour for Batch A'),
+  ...j('wip','cash',9000,'Factory overhead for Batch A'),
+  ...j('fg','wip',batchCost,'Batch A completed')
+ ];
+ const batch={id:1008,name:'Metal storage rack - Batch A',date:day(10),qty:100,material:50000,labour:18000,overhead:9000,totalCost:batchCost,journal:batchJournal};
+ batches.push(batch);
+ add(1008,10,'production',batch.name,batchCost,'cash',batchJournal,{qty:100,unit:'pcs',totalCost:batchCost,material:50000,labour:18000,overhead:9000});
+ // Sell finished goods: 40 units at 1,200 each; COGS at batch cost of 770/unit.
+ const cogs=40*(batchCost/100);
+ add(1009,8,'sale','Metal storage rack',48000,'credit',[
+  ...j('ar','sales',48000,'Credit sale of finished racks'),
+  ...j('cogs','fg',cogs,'Cost of goods sold')
+ ],{qty:40,unit:'pcs',price:1200,cogs,party:'ABC Traders'});
+ // Receive part of customer balance and pay supplier part.
+ add(1010,5,'customer','ABC Traders payment received',20000,'bank',j('bank','ar',20000,'Part payment from customer'),{party:'ABC Traders'});
+ add(1011,4,'supplier','Steel supplier payment',30000,'bank',j('ap','bank',30000,'Part payment to supplier'),{party:'Steel supplier'});
+ // Monthly rent and delivery expense.
+ add(1012,3,'rent','Factory rent',10000,'bank',j('adminExp','bank',10000,'Factory rent'));
+ add(1013,2,'transport','Delivery charge',2500,'cash',j('sellingExp','cash',2500,'Delivery charge'));
+ // Equipment purchased for the factory.
+ add(1014,1,'asset','Small cutting machine',55000,'bank',j('equipment','bank',55000,'Machinery purchase'));
+}
+function show(v){current=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('pageTitle').textContent=({dashboard:'Dashboard',entry:'New transaction',transactions:'Transactions',journal:'Journal & ledger',trial:'Trial balance',statements:'Financial statements',materials:'Raw materials',production:'Production batches',finished:'Finished goods',stock:'Stock overview',setup:'Setup & backup'})[v]||v;render()}
+document.querySelectorAll('nav').forEach(nav=>nav.addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)show(b.dataset.view)}));
+$('langBtn').onclick=()=>{lang=lang==='en'?'bn':'en';$('langBtn').textContent=lang==='en'?'বাংলা':'English';toast(lang==='bn'?'বাংলা labels are being enabled in transaction entry and navigation.':'English labels selected.')};
+function initTypes(){$('type').innerHTML=types.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}
+function quick(t){$('type').value=t;formMode();show('entry')}
+function formMode(){
+ let typ=$('type').value,product=['sale','salesReturn','purchase','finishedPurchase','purchaseReturn'].includes(typ);
+ $('qtyWrap').style.display=product?'grid':'none';$('priceWrap').style.display=product?'grid':'none';$('unitWrap').style.display=product?'grid':'none';
+ $('directWrap').style.display=product?'block':'none';
+ let direct=product&&$('directTotal').checked;
+ $('qtyWrap').style.display=product&&(!direct||typ==='sale'||typ==='salesReturn')?'grid':'none';$('priceWrap').style.display=product&&!direct?'grid':'none';
+ $('amountWrap').style.display=(!product||direct)?'grid':'none';
+ $('calc').textContent=product?(direct?'Enter invoice total directly / ইনভয়েসের মোট টাকা লিখুন':`Total = Q × Unit price = ${money((+$('qty').value||0)*(+$('price').value||0))}`):'Enter the total amount. The journal will be generated automatically.';
+}
+['type','qty','price','directTotal'].forEach(id=>$(id).addEventListener('input',formMode));$('date').value=new Date().toISOString().slice(0,10);
+function line(dr,cr,a,memo){return [{account:dr,dr:a,cr:0,memo},{account:cr,dr:0,cr:a,memo}]}
+function makeLines(x){let a=x.amount,m=x.desc,cash=x.method==='bank'?'bank':'cash',pay=x.method==='credit'?'ap':cash;switch(x.type){
+case'sale':return line(x.method==='credit'?'ar':cash,'sales',a,m).concat(line('cogs','fg',x.cogs||0,'Cost of goods sold · '+m));
+case'salesReturn':return line('salesReturn',x.method==='credit'?'ar':cash,a,m).concat(x.cogs?line('fg','cogs',x.cogs,'Restore returned finished goods'):[]);
+case'salesDiscount':return line('discount',x.method==='credit'?'ar':cash,a,m);
+case'purchase':return line('raw',pay,a,m);
+case'indirectPurchase':return line('indirectMaterials',pay,a,m);
+case'indirectIssue':return line('factoryOH','indirectMaterials',a,m);
+case'finishedPurchase':return line('fg',pay,a,m);
+case'purchaseReturn':return line(x.method==='credit'?'ap':cash,'raw',a,m);
+case'supplierAdvance':return line('supplierAdvances',cash,a,m);
+case'customerAdvance':return line(cash,'customerAdvances',a,m);
+case'customer':return line(cash,'ar',a,m);
+case'supplier':return line('ap',cash,a,m);
+case'expense':case'rent':case'utility':case'transport':case'repair':case'packaging':case'marketing':case'insurance':case'professional':return line(x.account||'adminExp',pay,a,m);
+case'payroll':return line('wages',x.method==='credit'?'wagesPayable':cash,a,m);
+case'indirectLabour':return line('factoryOH',x.method==='credit'?'wagesPayable':cash,a,m);
+case'operatingExpense':return line(x.account||'adminExp',pay,a,m);
+case'interest':return line('financeExp',cash,a,m);
+case'tax':return line('taxExp',cash,a,m);
+case'vatPay':return line('vatPay',cash,a,m);
+case'payAccrued':return line('ap',cash,a,m);
+case'payWages':return line('wagesPayable',cash,a,m);
+case'vatCollect':return line(x.method==='credit'?'ar':cash,'vatPay',a,m);
+case'taxAccrual':return line('taxExp','taxPay',a,m);
+case'taxPayment':return line('taxPay',cash,a,m);
+case'applySupplierAdvance':return line('ap','supplierAdvances',a,m);
+case'recognizeCustomerAdvance':return line('customerAdvances','sales',a,m);
+case'capital':return line(cash,'capital',a,m);
+case'draw':case'dividend':return line('draw',cash,a,m);
+case'loan':return line(cash,'loan',a,m);
+case'repay':return line('loan',cash,a,m);
+case'asset':return line('equipment',pay,a,m);
+case'assetSale':return line(cash,'equipment',a,m);
+case'depreciation':return line('depreciation','accDep',a,m);
+case'badDebt':return line('badDebt','ar',a,m);
+case'prepaid':return line('prepaid',cash,a,m);
+case'accrual':return line(x.account||'factoryOH','ap',a,m);
+case'inventoryLoss':return line('factoryOH','raw',a,m);
+case'otherIncome':return line(x.method==='credit'?'ar':cash,'otherIncome',a,m);
+case'bankTransfer':return x.transfer==='cashToBank'?line('bank','cash',a,m):line('cash','bank',a,m);
+case'materialIssue':return line('wip','raw',a,m);
+case'overheadAllocate':return line('wip','factoryOH',a,m);
+case'wipComplete':return line('fg','wip',a,m);
+case'wipLoss':return line('factoryOH','wip',a,m);
+default:return [];
+}}
+function allJ(){let j=[];tx.forEach(x=>(x.journal||[]).forEach(l=>j.push({...l,date:x.date,ref:x.id,description:x.desc,type:x.type})));if(opening?.journal)opening.journal.forEach(l=>j.push({...l,date:opening.date,ref:'OPEN',description:'Opening balances'}));return j}
+function balances(){let b={cash:0,bank:0,ar:0,supplierAdvances:0,raw:0,indirectMaterials:0,wip:0,fg:0,equipment:0,accDep:0,ap:0,customerAdvances:0,wagesPayable:0,loan:0,vatPay:0,taxPay:0,capital:0,draw:0,sales:0,salesReturn:0,discount:0,otherIncome:0,cogs:0,wages:0,factoryOH:0,adminExp:0,sellingExp:0,financeExp:0,depreciation:0,badDebt:0,taxExp:0,prepaid:0,deposit:0,retained:0};allJ().forEach(l=>{if(!(l.account in b))b[l.account]=0;b[l.account]+=l.dr-l.cr});return b}
+function operatingProfit(b){
+ return -(b.sales+b.salesReturn+b.discount+b.cogs+b.wages+b.factoryOH+b.adminExp+b.sellingExp+b.depreciation+b.badDebt);
+}
+function profitBeforeTax(b){
+ return operatingProfit(b)-b.otherIncome-b.financeExp;
+}
+function profit(b){
+ return profitBeforeTax(b)-b.taxExp;
+}
+function invTotal(b){return b.raw+b.indirectMaterials+b.wip+b.fg}
+function positionTotals(b){
+ const assets=b.cash+b.bank+b.ar+b.supplierAdvances+b.raw+b.indirectMaterials+b.wip+b.fg+b.equipment+b.accDep+b.prepaid+b.deposit;
+ const liabilities=-(b.ap+b.customerAdvances+b.wagesPayable+b.loan+b.vatPay+b.taxPay);
+ const currentProfit=profit(b);
+ const equity=-(b.capital+b.retained+b.draw)+currentProfit;
+ return {assets,liabilities,equity,liabilitiesAndEquity:liabilities+equity,difference:assets-liabilities-equity,currentProfit};
+}
+function productKey(v){return String(v||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function openingFGValue(){return opening?.journal?.filter(l=>l.account==='fg').reduce((s,l)=>s+(l.dr||0)-(l.cr||0),0)||0}
+function openingFGItem(){return settings.openingFGItem||null}
+function finishedProductNames(){return [...new Set([...(batches||[]).map(x=>x.name),...tx.filter(x=>x.type==='finishedPurchase').map(x=>x.desc),...(openingFGItem()?.name?[openingFGItem().name]:[])].filter(Boolean))]}
+function productBatches(name){const k=productKey(name);return batches.filter(y=>productKey(y.name)===k)}
+function dateOnOrBefore(a,b){return !a||!b||String(a)<=String(b)}
+function availableFinishedQty(name,asOfDate=null){
+ const k=productKey(name),item=openingFGItem();
+ const openingQty=item&&productKey(item.name)===k?(+item.qty||0):0;
+ const produced=productBatches(name).filter(y=>dateOnOrBefore(y.date,asOfDate)).reduce((sum,y)=>sum+(+y.qty||0),0);
+ const bought=tx.filter(y=>y.type==='finishedPurchase'&&productKey(y.desc)===k&&dateOnOrBefore(y.date,asOfDate)).reduce((sum,y)=>sum+(+y.qty||0),0);
+ const sold=tx.filter(y=>y.type==='sale'&&productKey(y.desc)===k&&dateOnOrBefore(y.date,asOfDate)).reduce((sum,y)=>sum+(+y.qty||0),0);
+ const returned=tx.filter(y=>y.type==='salesReturn'&&productKey(y.desc)===k&&dateOnOrBefore(y.date,asOfDate)).reduce((sum,y)=>sum+(+y.qty||0),0);
+ return openingQty+produced+bought-sold+returned;
+}
+function stockCostForSale(target){
+ const k=productKey(target.desc),item=openingFGItem();
+ let qty=item&&productKey(item.name)===k?(+item.qty||0):0;
+ let value=qty?openingFGValue():0;
+ const events=[
+  ...productBatches(target.desc).map(b=>({kind:'receipt',date:b.date,id:b.id,qty:+b.qty||0,value:+b.totalCost||0})),
+  ...tx.filter(y=>y.type==='finishedPurchase'&&productKey(y.desc)===k).map(y=>({kind:'receipt',date:y.date,id:y.id,qty:+y.qty||0,value:+y.amount||0})),
+  ...tx.filter(y=>(y.type==='sale'||y.type==='salesReturn')&&productKey(y.desc)===k).map(y=>({kind:y.type==='sale'?'sale':'return',ref:y,date:y.date,id:y.id}))
+ ].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(Number(a.id)||0)-(Number(b.id)||0));
+ for(const e of events){
+  const isTarget=e.kind==='sale'&&e.ref===target;
+  const beforeTarget=String(e.date||'')<String(target.date||'')||(String(e.date||'')===String(target.date||'')&&(Number(e.id)||0)<(Number(target.id)||0));
+  if(isTarget||!tx.includes(target)&&!beforeTarget){
+   if(qty<=0)return 0;
+   return Math.max(0,value/qty*(+target.qty||0));
+  }
+  if(!beforeTarget)continue;
+  if(e.kind==='receipt'){qty+=e.qty;value+=e.value}
+  else if(e.kind==='sale'){
+   const unit=qty>0?value/qty:0,used=unit*(+e.ref.qty||0);
+   e.ref.cogs=used;e.ref.journal=makeLines(e.ref);
+   qty-=(+e.ref.qty||0);value-=used;
+  }else if(e.kind==='return'){
+   const prior=tx.filter(y=>y.type==='sale'&&productKey(y.desc)===k&&String(y.date)<=String(e.date)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(Number(a.id)||0)-(Number(b.id)||0));
+   const original=prior.find(y=>Number(y.id)<Number(e.id)&&y.qty>0);
+   const unit=original?(+original.cogs||0)/(+original.qty||1):0,returned=unit*(+e.ref.qty||0);
+   qty+=(+e.ref.qty||0);value+=returned;e.ref.cogs=returned;e.ref.journal=makeLines(e.ref);
+  }
+ }
+ return qty>0?Math.max(0,value/qty*(+target.qty||0)):0;
+}
+function recalculateInventoryCosts(){
+ const productNames=finishedProductNames();
+ for(const name of productNames){
+  const k=productKey(name),item=openingFGItem();
+  let qty=item&&productKey(item.name)===k?(+item.qty||0):0;
+  let value=qty?openingFGValue():0;
+  const events=[
+   ...productBatches(name).map(b=>({kind:'receipt',date:b.date,id:b.id,qty:+b.qty||0,value:+b.totalCost||0})),
+   ...tx.filter(y=>y.type==='finishedPurchase'&&productKey(y.desc)===k).map(y=>({kind:'receipt',date:y.date,id:y.id,qty:+y.qty||0,value:+y.amount||0})),
+   ...tx.filter(y=>(y.type==='sale'||y.type==='salesReturn')&&productKey(y.desc)===k).map(y=>({kind:y.type==='sale'?'sale':'return',ref:y,date:y.date,id:y.id}))
+  ].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(Number(a.id)||0)-(Number(b.id)||0));
+  for(const e of events){
+   if(e.kind==='receipt'){qty+=e.qty;value+=e.value;continue}
+   if(e.kind==='sale'){
+    const unit=qty>0?value/qty:0;
+    const soldQty=+e.ref.qty||0;
+    const cost=Math.max(0,unit*soldQty);
+    e.ref.cogs=cost;
+    e.ref.journal=makeLines(e.ref);
+    qty-=soldQty;value-=cost;
+   }else{
+    const prior=tx.filter(y=>y.type==='sale'&&productKey(y.desc)===k&&
+      (String(y.date||'')<String(e.date||'')||
+       (String(y.date||'')===String(e.date||'')&&(Number(y.id)||0)<(Number(e.id)||0))))
+      .sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(Number(a.id)||0)-(Number(b.id)||0));
+    const original=prior[prior.length-1];
+    const unit=original&&(+original.qty||0)>0?(+original.cogs||0)/(+original.qty||1):(qty>0?value/qty:0);
+    const returnedQty=+e.ref.qty||0;
+    const restored=Math.max(0,unit*returnedQty);
+    e.ref.cogs=restored;
+    e.ref.journal=makeLines(e.ref);
+    qty+=returnedQty;value+=restored;
+   }
+  }
+ }
+}
+function addTransaction(x){
+ if(x.type==='sale'){
+  if(!x.qty){toast('Enter sold quantity to calculate inventory cost.');return false}
+  let names=finishedProductNames(),match=names.find(n=>productKey(n)===productKey(x.desc));
+  if(!match&&names.length===1)match=names[0];
+  if(match)x.desc=match;
+  let available=availableFinishedQty(x.desc,x.date);
+  if(x.qty>available+0.000001){
+   toast(`Finished stock available: ${Math.max(0,available)} units. You entered ${x.qty}. Check the product name or add existing stock in Finished Goods.`);
+   return false;
+  }
+ }
+ if(x.type==='salesReturn'){
+  let prior=tx.filter(y=>y.type==='sale'&&productKey(y.desc)===productKey(x.desc));
+  let soldQty=prior.reduce((sum,y)=>sum+(+y.qty||0),0);
+  let alreadyReturned=tx.filter(y=>y.type==='salesReturn'&&productKey(y.desc)===productKey(x.desc)).reduce((sum,y)=>sum+(+y.qty||0),0);
+  if(!x.qty||x.qty>soldQty-alreadyReturned){toast('Enter a valid returned quantity from an existing sale.');return false}
+ }
+ x.journal=makeLines(x);
+ let dr=x.journal.reduce((sum,l)=>sum+(+l.dr||0),0),cr=x.journal.reduce((sum,l)=>sum+(+l.cr||0),0);
+ if(Math.abs(dr-cr)>.005){toast('Journal did not balance. Not saved.');return false}
+ tx.push(x);
+ recalculateInventoryCosts();
+ persist();
+ return true;
+}
+$('entryForm').onsubmit=e=>{e.preventDefault();let typ=$('type').value,product=['sale','salesReturn','purchase','finishedPurchase','purchaseReturn'].includes(typ),direct=product&&$('directTotal').checked,qty=+$('qty').value||0,price=+$('price').value||0,a=(product&&!direct)?qty*price:+$('amount').value;if(!a||a<=0||(!direct&&product&&qty<=0)){toast('Please enter a valid total amount.');return}let x={id:editingTxId||Date.now(),date:$('date').value,type:typ,desc:$('desc').value.trim()||types.find(t=>t[0]===typ)?.[1]||'Business transaction',qty:product&&(!direct||typ==='sale'||typ==='salesReturn')?qty:0,price:product&&!direct?price:0,amount:a,unit:$('unit').value,method:$('method').value,party:$('party').value,category:$('category').value};if(typ==='expense'||typ==='operatingExpense'||typ==='rent'||typ==='utility'||typ==='transport'||typ==='repair'||typ==='packaging'||typ==='marketing'||typ==='insurance'||typ==='professional'){
+ const cat=$('category').value;
+ x.account=cat==='Factory overhead'?'factoryOH':cat==='Selling and distribution'?'sellingExp':cat==='Finance cost'?'financeExp':'adminExp';
+}if(typ==='accrual')x.account=$('category').value==='Factory overhead'?'factoryOH':'adminExp';
+let saved=false;
+if(editingTxId){
+ const oldIndex=tx.findIndex(t=>t.id===editingTxId),old=tx[oldIndex];
+ if(oldIndex<0){toast('Original transaction was not found.');return}
+ tx.splice(oldIndex,1);
+ saved=addTransaction(x);
+ if(!saved)tx.splice(oldIndex,0,old);
+}else saved=addTransaction(x);
+if(saved){editingTxId=null;e.target.reset();$('date').value=new Date().toISOString().slice(0,10);$('qty').value=1;$('price').value=0;$('directTotal').checked=false;$('txEditBanner').style.display='none';let submit=e.target.querySelector('button[type="submit"],button:not([type])');if(submit)submit.textContent='Save transaction';formMode();show('transactions');toast('Transaction saved. Ledger and statements updated.')}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let b=balances(),p=profit(b);$('cashStat').textContent=money(b.cash+b.bank);$('stockStat').textContent=money(invTotal(b));$('salesStat').textContent=money(-b.sales-b.salesReturn-b.discount);$('profitStat').textContent=money(p);$('rProfit').textContent=money(p);$('rAssets').textContent=money(positionTotals(b).assets);$('rCash').textContent=money(b.cash+b.bank);if($('assetBalanceStatus'))$('assetBalanceStatus').textContent=Math.abs(positionTotals(b).difference)<0.005?'Balance sheet balanced':'Check balance sheet entries';
+let r=tx.slice(-5).reverse();$('recent').innerHTML=r.length?r.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #edf1ed"><div><b>${esc(x.desc)}</b><div class="muted small">${x.date} · ${x.type}</div></div><b>${money(x.amount)}</b></div>`).join(''):'<div class="empty">No transactions yet.</div>';renderTx();renderJournal();renderTrial();renderStatements();renderInventory();$('businessName').value=settings.business;$('currency').value=settings.currency;if($('dashBusinessName'))$('dashBusinessName').textContent=settings.business}
+function renderTx(){let q=($('search').value||'').toLowerCase(),a=tx.slice().reverse().filter(x=>(x.desc+x.type+x.date+x.party).toLowerCase().includes(q));$('txTable').innerHTML=a.length?`<table><thead><tr><th>Date</th><th>Description</th><th>Transaction</th><th>Party</th><th>Payment</th><th class="num">Amount</th><th>Actions</th></tr></thead><tbody>${a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.desc)}</td><td><span class="pill">${x.type}</span></td><td>${esc(x.party||'')}</td><td>${x.method||''}</td><td class="num">${money(x.amount)}</td><td><button type="button" class="secondary" onclick="editTransaction(${Number(x.id)})">Edit</button> <button type="button" class="danger" onclick="deleteTransaction(${Number(x.id)})">Delete</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No transactions found.</div>'}
+function cancelTransactionEdit(){
+ editingTxId=null;$('entryForm').reset();$('date').value=new Date().toISOString().slice(0,10);$('qty').value=1;$('price').value=0;$('directTotal').checked=false;$('txEditBanner').style.display='none';let submit=$('entryForm').querySelector('button[type="submit"],button:not([type])');if(submit)submit.textContent='Save transaction';formMode();show('transactions');
+}
+function editTransaction(id){
+ const x=tx.find(t=>t.id===id);if(!x)return;
+ if(x.type==='production'){editProductionBatch(id);return}
+ editingTxId=id;
+ $('type').value=x.type;$('date').value=x.date;$('desc').value=x.desc||'';
+ const product=['sale','salesReturn','purchase','finishedPurchase','purchaseReturn'].includes(x.type);
+ $('directTotal').checked=product&&!(x.price>0);
+ $('qty').value=x.qty||1;$('price').value=x.price||0;$('amount').value=x.amount||'';
+ $('method').value=x.method||'cash';$('unit').value=x.unit||'pcs';$('party').value=x.party||'';
+ $('category').value=x.category||'General';formMode();
+ $('txEditBanner').style.display='block';
+ const submit=$('entryForm').querySelector('button[type="submit"],button:not([type])');if(submit)submit.textContent='Save changes / পরিবর্তন সংরক্ষণ';
+ show('entry');
+}
+function deleteTransaction(id){
+ const index=tx.findIndex(t=>t.id===id);if(index<0)return;
+ const x=tx[index];
+ if(!confirm(`Delete this transaction?\\n${x.date} · ${x.desc}\\nThis will recalculate the financial statements.`))return;
+ if(x.type==='sale'){
+  const returns=tx.filter(t=>t.type==='salesReturn'&&productKey(t.desc)===productKey(x.desc));
+  if(returns.length){toast('Delete or correct the related sales return first.');return}
+ }
+ if(x.type==='production'){
+  const sold=tx.filter(t=>t.type==='sale'&&productKey(t.desc)===productKey(x.desc)).reduce((a,t)=>a+(t.qty||0),0);
+  const returned=tx.filter(t=>t.type==='salesReturn'&&productKey(t.desc)===productKey(x.desc)).reduce((a,t)=>a+(t.qty||0),0);
+  const otherProduced=batches.filter(b=>b.id!==id&&productKey(b.name)===productKey(x.desc)).reduce((a,b)=>a+(b.qty||0),0);
+  const openingQty=openingFGItem()&&productKey(openingFGItem().name)===productKey(x.desc)?(+openingFGItem().qty||0):0;
+  if(openingQty+otherProduced<sold-returned){toast('Cannot delete: this batch supports existing sales. Delete/correct those sales first.');return}
+  batches=batches.filter(b=>b.id!==id);
+ }
+ tx.splice(index,1);recalculateInventoryCosts();persist();render();toast('Transaction deleted. Reports and balances recalculated.');
+}
+$('search').oninput=renderTx;
+function renderJournal(){let j=allJ(),d=j.reduce((s,x)=>s+x.dr,0),c=j.reduce((s,x)=>s+x.cr,0);$('journalStatus').textContent=Math.abs(d-c)<.005?'✓ Balanced':'Out of balance';$('journalTable').innerHTML=j.length?`<table><thead><tr><th>Date</th><th>Ref</th><th>Account</th><th>Description</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>${j.map(x=>`<tr><td>${x.date}</td><td>${x.ref}</td><td>${accountNames[x.account]||x.account}</td><td>${esc(x.memo||x.description)}</td><td class="num">${x.dr?money(x.dr):'—'}</td><td class="num">${x.cr?money(x.cr):'—'}</td></tr>`).join('')}<tr><td colspan="4"><b>TOTAL</b></td><td class="num"><b>${money(d)}</b></td><td class="num"><b>${money(c)}</b></td></tr></tbody></table>`:'<div class="empty">No journal entries yet.</div>'}
+function trialRows(){let b=balances();return Object.entries(b).map(([k,v])=>({k,d:Math.max(v,0),c:Math.max(-v,0)})).filter(x=>x.d||x.c)}
+function renderTrial(){let a=trialRows(),d=a.reduce((s,x)=>s+x.d,0),c=a.reduce((s,x)=>s+x.c,0),ok=Math.abs(d-c)<.005;$('trialCheck').className='balancecheck'+(ok?'':' bad');$('trialCheck').textContent=ok?`✓ Debit equals Credit · ${money(d)}`:`Difference: ${money(d-c)}`;$('trialTable').innerHTML=`<table><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>${a.map(x=>`<tr><td>${accountNames[x.k]||x.k}</td><td class="num">${x.d?money(x.d):'—'}</td><td class="num">${x.c?money(x.c):'—'}</td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td class="num"><b>${money(d)}</b></td><td class="num"><b>${money(c)}</b></td></tr></tbody></table>`}
+function row(label,val,cls=''){return `<tr class="${cls}"><td>${label}</td><td>${val===null?'':money(val)}</td></tr>`}
+function renderStatements(){let b=balances(),p=profit(b),pos=positionTotals(b),assets=pos.assets,liab=pos.liabilities,equity=pos.equity,title,rows;
+if(report==='income'){
+ title='Income Statement / আয় বিবরণী';
+ const opProfit=operatingProfit(b),pbt=profitBeforeTax(b);
+ rows=row('Sales revenue',-b.sales)
+ +row('Less: Sales returns',b.salesReturn)
+ +row('Less: Sales discounts',b.discount)
+ +row('NET SALES',-b.sales-b.salesReturn-b.discount,'total')
+ +row('TOTAL COST OF GOODS SOLD (COGS) — sold quantity × unit cost',b.cogs)
+ +row('GROSS PROFIT',-b.sales-b.salesReturn-b.discount-b.cogs,'total')
+ +row('OPERATING EXPENSES',null,'sectionline')
+ +row('Direct wages',b.wages)
+ 
+ +row('Factory overhead expensed',b.factoryOH)
+ +row('Administrative expenses',b.adminExp)
+ +row('Selling & distribution',b.sellingExp)
+ +row('Depreciation',b.depreciation)
+ +row('Bad debts',b.badDebt)
+ +row('OPERATING PROFIT',opProfit,'total')
+ +row('Add: Other income (non-operating)',-b.otherIncome)
+ +row('Profit before finance costs',opProfit-b.otherIncome,'total')
+ +row('Less: Finance costs',b.financeExp)
+ +row('PROFIT BEFORE TAX',pbt,'total')
+ +row('Less: Income tax expense',b.taxExp)
+ +row('NET PROFIT / (LOSS)',p,'total')
+}
+else if(report==='balance'){title='Balance Sheet / আর্থিক অবস্থার বিবরণী';rows=row('ASSETS',null,'sectionline')+row('Cash and bank',b.cash+b.bank)+row('Accounts receivable',b.ar)+row('Supplier advances',b.supplierAdvances)+row('Direct raw materials inventory',b.raw)+row('Indirect materials inventory',b.indirectMaterials)+row('Work in process',b.wip)+row('Finished goods inventory',b.fg)+row('Equipment less accumulated depreciation',b.equipment+b.accDep)+row('Prepaid expenses and deposits',b.prepaid+b.deposit)+row('TOTAL ASSETS',assets,'total')+row('LIABILITIES',null,'sectionline')+row('Accounts payable',-b.ap)+row('Customer advances',-b.customerAdvances)+row('Wages payable',-b.wagesPayable)+row('Loans payable',-b.loan)+row('VAT and tax payable',-b.vatPay-b.taxPay)+row('TOTAL LIABILITIES',liab,'total')+row("OWNER'S EQUITY",null,'sectionline')+row('Owner capital',-b.capital)+row('Owner drawings',-b.draw)+row('Retained earnings and current profit',-b.retained+p)+row('TOTAL EQUITY',equity,'total')+row('TOTAL LIABILITIES + EQUITY',pos.liabilitiesAndEquity,'total')+row('BALANCE CHECK (Assets − Liabilities − Equity)',pos.difference,Math.abs(pos.difference)<0.005?'total':'negative')}
+else{title='Cash Flow Statement / নগদ প্রবাহ বিবরণী';let op=0,inv=0,fin=0;
+const operatingTypes=new Set(['sale','salesReturn','salesDiscount','purchase','indirectPurchase','finishedPurchase','purchaseReturn','supplierAdvance','customerAdvance','customer','supplier','expense','operatingExpense','rent','utility','transport','repair','packaging','marketing','insurance','professional','payroll','indirectLabour','indirectIssue','interest','tax','vatPay','payAccrued','payWages','vatCollect','taxPayment','otherIncome','prepaid','badDebt','inventoryLoss']);
+const investingTypes=new Set(['asset','assetSale']);
+const financingTypes=new Set(['capital','loan','repay','draw','dividend']);
+tx.forEach(x=>{
+ let cashMovement=(x.journal||[]).reduce((sum,l)=>sum+(['cash','bank'].includes(l.account)?(l.dr||0)-(l.cr||0):0),0);
+ if(operatingTypes.has(x.type))op+=cashMovement;
+ else if(investingTypes.has(x.type))inv+=cashMovement;
+ else if(financingTypes.has(x.type))fin+=cashMovement;
+});
+const openingCash=(opening?.journal||[]).filter(l=>['cash','bank'].includes(l.account)).reduce((sum,l)=>sum+(l.dr||0)-(l.cr||0),0);
+const netChange=op+inv+fin,closingCash=b.cash+b.bank;
+rows=row('OPERATING ACTIVITIES',null,'sectionline')+row('Net operating cash flow (simplified)',op)+row('INVESTING ACTIVITIES',null,'sectionline')+row('Equipment purchases / disposals',inv)+row('FINANCING ACTIVITIES',null,'sectionline')+row('Capital, borrowings and repayments',fin)+row('NET CHANGE IN CASH',netChange,'total')+row('Opening cash and bank balance',openingCash)+row('CLOSING CASH AND BANK BALANCE',openingCash+netChange,'total')+row('Cash and bank balance per ledger (check)',closingCash,'total')+row('Reconciliation difference',closingCash-(openingCash+netChange),Math.abs(closingCash-(openingCash+netChange))<0.005?'total':'negative')}
+$('statement').innerHTML=`<div class="statement-top"><h2>${title}</h2><p>${esc(settings.business)} · Prepared from general ledger · ${new Date().toLocaleDateString()}</p></div><div class="statement-body"><div class="kpis"><div class="kpi"><small>Reporting basis</small><b>Accrual</b></div><div class="kpi"><small>Accounting method</small><b>Double-entry</b></div><div class="kpi"><small>Currency</small><b>${settings.currency}</b></div></div><table><tbody>${rows}</tbody></table><div class="footnote">Management accounting prototype. Verify opening balances, inventory valuation, production cost allocation, depreciation, taxes, VAT, payroll accruals and statutory adjustments with a qualified accountant before using these statements for tax filing, lending or statutory reporting.</div></div>`}
+document.querySelectorAll('[data-report]').forEach(x=>x.onclick=()=>{report=x.dataset.report;document.querySelectorAll('[data-report]').forEach(y=>y.classList.toggle('active',y===x));renderStatements()});
+function renderInventory(){let b=balances();if($('openingFGStatus')&&openingFGItem())$('openingFGStatus').textContent=`Saved: ${openingFGItem().name} · ${openingFGItem().qty} units. Opening stock value ${money(openingFGValue())}; estimated unit cost ${money(openingFGItem().qty?openingFGValue()/openingFGItem().qty:0)}.`;$('stockKpis').innerHTML=[['Direct raw materials',b.raw],['Indirect materials',b.indirectMaterials],['Work in process',b.wip],['Finished goods',b.fg]].map(x=>`<div class="kpi"><small>${x[0]}</small><b>${money(x[1])}</b></div>`).join('');$('materialsTable').innerHTML=`<div class="notice">Simple flow: Purchase raw materials → Add finished goods → Sales. Finished goods are added directly; no WIP step is required.</div><table><thead><tr><th>Account</th><th class="num">Balance</th></tr></thead><tbody><tr><td>Direct raw materials inventory</td><td class="num">${money(b.raw)}</td></tr><tr><td>Indirect materials inventory</td><td class="num">${money(b.indirectMaterials)}</td></tr><tr><td>Work in process</td><td class="num">${money(b.wip)}</td></tr></tbody></table>`;$('stockTable').innerHTML=`<table><thead><tr><th>Inventory class</th><th class="num">Ledger value</th></tr></thead><tbody><tr><td>Direct raw materials</td><td class="num">${money(b.raw)}</td></tr><tr><td>Indirect materials</td><td class="num">${money(b.indirectMaterials)}</td></tr><tr><td>Work in process</td><td class="num">${money(b.wip)}</td></tr><tr><td>Finished goods</td><td class="num">${money(b.fg)}</td></tr><tr><td><b>Total inventory</b></td><td class="num"><b>${money(invTotal(b))}</b></td></tr></tbody></table>`;$('finishedProductOptions').innerHTML=finishedProductNames().map(n=>`<option value="${esc(n)}"></option>`).join('');const openingItem=openingFGItem();const openingRow=openingItem?`<tr><td>${opening?.date||'Opening'}</td><td>${esc(openingItem.name)} <span class="pill">Opening stock</span></td><td class="num">${openingItem.qty}</td><td class="num">${money(openingFGValue())}</td><td class="num">${money(openingItem.qty?openingFGValue()/openingItem.qty:0)}</td></tr>`:'';const batchRows=batches.map(x=>`<tr><td>${x.date}</td><td>${esc(x.name)}</td><td class="num">${x.qty}</td><td class="num">${money(x.totalCost)}</td><td class="num">${money(x.totalCost/x.qty)}</td><td><button type="button" class="secondary" onclick="editProductionBatch(${Number(x.id)})">Edit</button> <button type="button" class="danger" onclick="deleteTransaction(${Number(x.id)})">Delete</button></td></tr>`).join('');const summaryRows=finishedProductNames().map(n=>`<tr><td colspan="2"><b>${esc(n)} — Available</b></td><td class="num"><b>${Math.max(0,availableFinishedQty(n))}</b></td><td colspan="2"></td></tr>`).join('');$('finishedTable').innerHTML=(openingRow||batchRows)?`<table><thead><tr><th>Date</th><th>Product</th><th class="num">Produced / Opening Qty</th><th class="num">Total cost</th><th class="num">Cost per unit</th></tr></thead><tbody>${openingRow}${batchRows}${summaryRows}</tbody></table>`:'<div class="empty">No finished stock yet. Add production or record existing stock above.</div>';$('productionKpis').innerHTML=[['Completed batches',batches.length],['Total units produced',batches.reduce((s,x)=>s+x.qty,0)],['Production cost',batches.reduce((s,x)=>s+x.totalCost,0)]].map(x=>`<div class="kpi"><small>${x[0]}</small><b>${typeof x[1]==='number'&&x[0]==='Production cost'?money(x[1]):x[1]}</b></div>`).join('');$('productionTable').innerHTML=$('finishedTable').innerHTML}
+function openProduction(){$('batchDate').value=new Date().toISOString().slice(0,10);$('batchName').focus()}
+['batchTotalCost','batchQty'].forEach(id=>$(id).addEventListener('input',()=>{const total=+$('batchTotalCost').value||0,qty=+$('batchQty').value||0;$('batchCalc').textContent=total>0&&qty>0?`Finished goods value: ${money(total)} · Production cost per unit (not total COGS): ${money(total/qty)}`:'Enter quantity and total production cost. / পরিমাণ ও মোট খরচ লিখুন।'}));$('batchDate').value=new Date().toISOString().slice(0,10);
+$('openingFGStockForm').onsubmit=e=>{
+ e.preventDefault();
+ if(!opening){toast('First save Opening Balances, including the Finished Goods value.');return}
+ const name=$('openingFGName').value.trim(),qty=+$('openingFGQty').value||0,value=openingFGValue();
+ if(!name||qty<=0){toast('Enter a product name and a quantity greater than zero.');return}
+ if(value<=0){toast('Your Opening Balance has no Finished Goods value. Enter its stock value in Setup → Opening Balances first.');return}
+ if(settings.openingFGItem){toast('Existing finished stock details have already been saved. Do not add them twice.');return}
+ settings.openingFGItem={name,qty};
+ persist();render();
+ $('openingFGStatus').textContent=`Saved: ${name} · ${qty} units. Opening stock value ${money(value)}; estimated unit cost ${money(value/qty)}.`;
+ toast('Existing finished stock quantity saved.');
+};
+function cancelProductionEdit(){
+ editingBatchId=null;$('productionForm').reset();$('batchDate').value=new Date().toISOString().slice(0,10);$('batchEditBanner').style.display='none';$('batchCalc').textContent='Enter quantity and finished-goods value. / পরিমাণ ও প্রস্তুত পণ্যের মূল্য লিখুন।';
+}
+function editProductionBatch(id){
+ const b=batches.find(x=>x.id===id);if(!b)return;
+ editingBatchId=id;$('batchName').value=b.name;$('batchDate').value=b.date;$('batchQty').value=b.qty;
+ $('batchTotalCost').value=b.totalCost||0;
+ 
+ $('batchEditBanner').style.display='block';
+ $('batchCalc').textContent=`Total cost: ${money(b.totalCost)} · Cost per unit: ${money(b.totalCost/(b.qty||1))}`;
+ show('production');$('batchName').focus();
+}
+$('productionForm').onsubmit=e=>{
+ e.preventDefault();
+ let name=$('batchName').value.trim(),qty=+$('batchQty').value,total=+$('batchTotalCost').value||0;
+ if(!name||!qty||total<=0){toast('Enter product name, quantity and finished-goods value.');return}
+ let oldTx=null,oldBatch=null,oldIndex=-1,id=editingBatchId||Date.now();
+ if(editingBatchId){
+  oldIndex=tx.findIndex(t=>t.id===editingBatchId);oldTx=tx[oldIndex];oldBatch=batches.find(b=>b.id===editingBatchId);
+  if(!oldTx||!oldBatch){toast('Original production batch was not found.');return}
+  tx.splice(oldIndex,1);batches=batches.filter(b=>b.id!==editingBatchId);
+ }
+ let oldName=oldBatch?.name||name;
+ let oldSold=tx.filter(t=>t.type==='sale'&&productKey(t.desc)===productKey(oldName)).reduce((a,t)=>a+(t.qty||0),0);
+ let oldReturned=tx.filter(t=>t.type==='salesReturn'&&productKey(t.desc)===productKey(oldName)).reduce((a,t)=>a+(t.qty||0),0);
+ let oldOtherProduced=batches.filter(b=>productKey(b.name)===productKey(oldName)).reduce((a,b)=>a+(b.qty||0),0);
+ let oldOpeningQty=openingFGItem()&&productKey(openingFGItem().name)===productKey(oldName)?(+openingFGItem().qty||0):0;
+ if(oldOtherProduced+oldOpeningQty+(productKey(oldName)===productKey(name)?qty:0)<oldSold-oldReturned){
+  if(oldTx)tx.splice(oldIndex,0,oldTx);if(oldBatch)batches.push(oldBatch);
+  toast('Cannot reduce production below quantities already sold. Correct the related sales first.');return
+ }
+ let otherProduced=batches.filter(b=>productKey(b.name)===productKey(name)).reduce((a,b)=>a+(b.qty||0),0);
+ let openingQty=openingFGItem()&&productKey(openingFGItem().name)===productKey(name)?(+openingFGItem().qty||0):0;
+ let alreadySold=tx.filter(t=>t.type==='sale'&&productKey(t.desc)===productKey(name)).reduce((a,t)=>a+(t.qty||0),0);
+ let alreadyReturned=tx.filter(t=>t.type==='salesReturn'&&productKey(t.desc)===productKey(name)).reduce((a,t)=>a+(t.qty||0),0);
+ if(otherProduced+openingQty+qty<alreadySold-alreadyReturned){
+  if(oldTx)tx.splice(oldIndex,0,oldTx);if(oldBatch)batches.push(oldBatch);
+  toast('Cannot save: available production would be less than units already sold.');return
+ }
+ let journal=line('fg','raw',total,'Finished goods added from raw-material inventory · '+name);
+ let batch={id,name,date:$('batchDate').value,qty,material:0,labour:0,overhead:0,totalCost:total,journal};
+ batches.push(batch);
+ tx.push({id,date:batch.date,type:'production',desc:name,qty,amount:total,method:'noncash',cogs:0,totalCost:total,material:0,labour:0,overhead:0,journal});
+ persist();editingBatchId=null;e.target.reset();$('batchDate').value=new Date().toISOString().slice(0,10);
+ $('batchEditBanner').style.display='none';$('batchCalc').textContent='Enter quantity and finished-goods value. / পরিমাণ ও প্রস্তুত পণ্যের মূল্য লিখুন।';
+ render();toast(oldTx?'Production batch updated. Finished goods stock recalculated.':'Finished goods stock saved.');
+}
+$('businessForm').onsubmit=e=>{e.preventDefault();settings.business=$('businessName').value||'My Manufacturing Business';settings.currency=$('currency').value;persist();render();toast('Settings saved.')};
+function openingValues(){
+ return {
+  cash:+$('opCash').value||0, bank:+$('opBank').value||0,
+  raw:+$('opRM').value||0, indirectMaterials:+$('opIndirectRM').value||0,
+  fg:+$('opFG').value||0, wip:+$('opWIP').value||0,
+  equipment:+$('opEquipment').value||0, accDep:+$('opAccDep').value||0,
+  prepaid:+$('opPrepaid').value||0, deposit:+$('opDeposit').value||0,
+  ar:+$('opAR').value||0, supplierAdvances:+$('opSupplierAdv').value||0,
+  ap:+$('opAP').value||0, customerAdvances:+$('opCustomerAdv').value||0,
+  wagesPayable:+$('opWagesPay').value||0, loan:+$('opLoan').value||0,
+  vatPay:+$('opVAT').value||0, taxPay:+$('opTaxPay').value||0,
+  capital:+$('opEquity').value||0, retained:+$('opRetained').value||0
+ };
+}
+function openingTotals(v){
+ const assets=v.cash+v.bank+v.raw+v.indirectMaterials+v.fg+v.wip+v.equipment-v.accDep+v.prepaid+v.deposit+v.ar+v.supplierAdvances;
+ const liabilitiesEquity=v.ap+v.customerAdvances+v.wagesPayable+v.loan+v.vatPay+v.taxPay+v.capital+v.retained;
+ return {assets,liabilitiesEquity,difference:assets-liabilitiesEquity};
+}
+function updateOpeningPreview(){
+ const t=openingTotals(openingValues()),msg=$('openingMsg');
+ if(Math.abs(t.difference)<0.005){
+  msg.textContent=`Balanced ✓ Assets ${money(t.assets)} = liabilities + equity ${money(t.liabilitiesEquity)}.`;
+  msg.style.background='#eaf7ef';msg.style.color='#17613f';
+ }else{
+  msg.textContent=`Not balanced: assets ${money(t.assets)}; liabilities + equity ${money(t.liabilitiesEquity)}; difference ${money(t.difference)}.`;
+  msg.style.background='#fff4e8';msg.style.color='#8a4b12';
+ }
+}
+document.querySelectorAll('#openingForm input').forEach(el=>el.addEventListener('input',updateOpeningPreview));
+$('openingForm').onsubmit=e=>{
+ e.preventDefault();
+ if(opening){toast('Opening balances already recorded. Reset data to change.');return}
+ const v=openingValues(),t=openingTotals(v);
+ if(Math.abs(t.difference)>.005){updateOpeningPreview();toast('Opening balances do not balance. Please check the difference.');return}
+ const debitAccounts=['cash','bank','raw','indirectMaterials','fg','wip','equipment','prepaid','deposit','ar','supplierAdvances'];
+ const creditAccounts=['accDep','ap','customerAdvances','wagesPayable','loan','vatPay','taxPay','capital','retained'];
+ let j=[];
+ Object.entries(v).forEach(([k,a])=>{
+  if(a)j.push({account:k,dr:debitAccounts.includes(k)?a:0,cr:creditAccounts.includes(k)?a:0,memo:'Opening balance'});
+ });
+ opening={date:$('opDate').value||new Date().toISOString().slice(0,10),journal:j};
+ persist();render();toast('Opening balances saved.');
+};
+function backup(){let data={app:'Easy Accounting for SME V4',version:4,tx,batches,settings,opening};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'Easy_Accounting_for_SME_Backup.json')}
+$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.tx))throw Error();tx=d.tx;batches=d.batches||[];settings=d.settings||settings;opening=d.opening||null;persist();render();toast('Backup restored.')}catch(err){toast('Invalid backup file.')}e.target.value=''};
+function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+function exportCSV(){let r=[['Date','Description','Type','Quantity','Unit','Unit price','Amount','Method','Party','Category'],...tx.map(x=>[x.date,x.desc,x.type,x.qty,x.unit,x.price,x.amount,x.method,x.party,x.category])],csv='\ufeff'+r.map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'Easy_Accounting_for_SME_Transactions.csv');toast('Excel-compatible CSV exported.')}
+function clearAll(){if(!confirm('Delete all Easy Accounting for SME V4 data from this browser? Download a backup first.'))return;localStorage.removeItem('shobuj_v3');tx=[];batches=[];opening=null;settings={business:'My Manufacturing Business',currency:'BDT'};render();toast('Local data deleted.')}
+load();initTypes();formMode();render();show('dashboard');
+</script><script>// 🛡️ REACT SESSION CONTINUITY, DEVICE-ID SYNC, BEACON/WS, STALE-TAB & LOGOUT SHIELD (v4.1)
+(function() {
+  if (window.__tnReactLogoutShieldV41) return;
+  window.__tnReactLogoutShieldV41 = true;
+  window.__tnReactLogoutShieldV4 = true;
+  window.__tnReactLogoutShieldV3 = true;
+  window.__tnReactLogoutShieldV2 = true;
+  try {
+    var devUuid = (typeof window.__TN_DEV_UUID === "string" && window.__TN_DEV_UUID) ? window.__TN_DEV_UUID : "";
+
+    var syncDeviceUuid = function(uuid) {
+      if (uuid && typeof uuid === "string" && uuid.length >= 16) devUuid = uuid;
+      if (!devUuid) return;
+      try {
+        document.cookie = "oai-did=" + devUuid + "; path=/; max-age=31536000; SameSite=Lax";
+        localStorage.setItem("oai-did", devUuid);
+      } catch (_) {}
+    };
+
+    var clearClientOaiCookies = function(clearAccountToo) {
+      var names = [
+        "oai-client-session-epoch", "oai-sc", "oai-gn",
+        "__Secure-next-auth.session-token", "__Secure-next-auth.session-token.0", "__Secure-next-auth.session-token.1",
+        "__Host-next-auth.csrf-token", "__Host-oai-inline-auth", "__Host-oai-inline-auth.0", "__Host-oai-inline-auth.1",
+        "codex_sidebar_layout", "_dd_s", "_dd_s_v2", "_uasid", "_umsid", "__oailb", "__cflb"
+      ];
+      if (clearAccountToo) names.push("_account");
+      if (!devUuid) names.push("oai-did");
+      var parts = location.hostname.split(".");
+      var rootDom = parts.length >= 2 ? "." + parts.slice(-2).join(".") : location.hostname;
+      for (var i = 0; i < names.length; i++) {
+        document.cookie = names[i] + "=; Max-Age=0; path=/;";
+        document.cookie = names[i] + "=; Max-Age=0; path=/; domain=" + location.hostname + ";";
+        document.cookie = names[i] + "=; Max-Age=0; path=/; domain=" + rootDom + ";";
+      }
+      syncDeviceUuid();
+    };
+    clearClientOaiCookies(false);
+
+    var cleanAuthStorage = function() {
+      try {
+        sessionStorage.removeItem("codex.browser.chatgptTokenAuth");
+        sessionStorage.removeItem("oai-browser-logout-navigation");
+        localStorage.removeItem("codex.browser.authMethod");
+        localStorage.removeItem("codex.browser.chatgptAuth");
+      } catch (_) {}
+      clearClientOaiCookies(true);
+    };
+
+    var isLogoutUrl = function(u) {
+      if (!u) return false;
+      var s = String(u).toLowerCase();
+      return (
+        s.indexOf("/auth/logout") !== -1 ||
+        s.indexOf("/api/auth/signout") !== -1 ||
+        s.indexOf("/api/auth/logout") !== -1 ||
+        s.indexOf("/backend-api/logout") !== -1 ||
+        s.indexOf("/backend-api/accounts/logout") !== -1 ||
+        s.indexOf("/backend-api/user/logout") !== -1 ||
+        s.indexOf("/v1/auth/logout") !== -1 ||
+        s.indexOf("logout-impact") !== -1 ||
+        s.indexOf("/auth/signout") !== -1 ||
+        /\/(?:signout|sign-out)(?:[/?#]|$)/.test(s)
+      );
+    };
+
+    var getUrlStr = function(input) {
+      if (typeof input === "string") return input;
+      if (typeof URL !== "undefined" && input instanceof URL) return input.href;
+      if (input && typeof input.url === "string") return input.url;
+      return "";
+    };
+
+    // 1. Block silent navigator.sendBeacon logout calls
+    if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+      var origBeacon = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = function(url, data) {
+        if (isLogoutUrl(url)) return true;
+        return origBeacon(url, data);
+      };
+    }
+
+    // 2. Guard XMLHttpRequest against logout & sync oai-device-id header
+    if (typeof XMLHttpRequest !== "undefined" && XMLHttpRequest.prototype) {
+      var origXhrOpen = XMLHttpRequest.prototype.open;
+      var origXhrSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+      var origXhrSend = XMLHttpRequest.prototype.send;
+      XMLHttpRequest.prototype.open = function(method, url) {
+        this.__tnBlockedLogout = isLogoutUrl(url);
+        if (this.__tnBlockedLogout) return;
+        return origXhrOpen.apply(this, arguments);
+      };
+      XMLHttpRequest.prototype.setRequestHeader = function(k, v) {
+        if (this.__tnBlockedLogout) return;
+        var lk = String(k || "").toLowerCase();
+        if (devUuid && (lk === "oai-device-id" || lk === "oai-did")) {
+          if (lk === "oai-did") return;
+          return origXhrSetHeader.call(this, k, devUuid);
+        }
+        return origXhrSetHeader.apply(this, arguments);
+      };
+      XMLHttpRequest.prototype.send = function() {
+        if (this.__tnBlockedLogout) return;
+        return origXhrSend.apply(this, arguments);
+      };
+    }
+
+    // 3. Block direct external WebSockets to *.chatgpt.com / *.openai.com with proper EventTarget error/close dispatch so HTTP SSE fallback triggers immediately
+    if (typeof window.WebSocket === "function") {
+      var OrigWS = window.WebSocket;
+      var classifyWsBlock = function(u) {
+        try {
+          var p = new URL(String(u || ""), location.href);
+          if (p.hostname === "ws.invalid") return "inert";
+          if (p.hostname && p.hostname !== location.hostname && /(?:^|\.)(?:chatgpt\.com|openai\.com|oaiusercontent\.com)$/i.test(p.hostname)) return "fast-close";
+        } catch (_) { return "inert"; }
+        return "";
+      };
+      var SafeWS = function(url, protocols) {
+        var mode = classifyWsBlock(url);
+        if (mode) {
+          var listeners = { open: [], message: [], error: [], close: [] };
+          var stub = {
+            url: String(url || ""),
+            readyState: mode === "inert" ? 0 : 0,
+            bufferedAmount: 0, extensions: "", protocol: "", binaryType: "blob",
+            CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3,
+            onopen: null, onerror: null, onclose: null, onmessage: null,
+            send: function() {},
+            close: function() { stub.readyState = 3; },
+            addEventListener: function(type, fn) {
+              if (listeners[type] && typeof fn === "function") listeners[type].push(fn);
+            },
+            removeEventListener: function(type, fn) {
+              if (!listeners[type]) return;
+              var idx = listeners[type].indexOf(fn);
+              if (idx !== -1) listeners[type].splice(idx, 1);
+            },
+            dispatchEvent: function() { return true; }
+          };
+          if (mode === "fast-close") {
+            setTimeout(function() {
+              if (stub.readyState === 3) return;
+              stub.readyState = 3;
+              var errEvt = { type: "error", target: stub };
+              if (typeof stub.onerror === "function") { try { stub.onerror.call(stub, errEvt); } catch (_) {} }
+              listeners.error.slice().forEach(function(fn) { try { fn.call(stub, errEvt); } catch (_) {} });
+              var closeEvt = { type: "close", code: 1006, reason: "", wasClean: false, target: stub };
+              if (typeof stub.onclose === "function") { try { stub.onclose.call(stub, closeEvt); } catch (_) {} }
+              listeners.close.slice().forEach(function(fn) { try { fn.call(stub, closeEvt); } catch (_) {} });
+            }, 0);
+          }
+          return stub;
+        }
+        return protocols !== undefined ? new OrigWS(url, protocols) : new OrigWS(url);
+      };
+      SafeWS.prototype = OrigWS.prototype;
+      SafeWS.CONNECTING = OrigWS.CONNECTING;
+      SafeWS.OPEN = OrigWS.OPEN;
+      SafeWS.CLOSING = OrigWS.CLOSING;
+      SafeWS.CLOSED = OrigWS.CLOSED;
+      window.WebSocket = SafeWS;
+    }
+
+    var renderRefreshPauseCard = function() {
+      var mount = function() {
+        if (!document.body) return;
+        document.body.innerHTML = "";
+        var wrap = document.createElement("div");
+        wrap.style.cssText = "min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;padding:24px;";
+        var card = document.createElement("div");
+        card.style.cssText = "max-width:440px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:28px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,0.4);";
+        var h2 = document.createElement("h2");
+        h2.style.cssText = "margin:0 0 10px;font-size:20px;color:#38bdf8;";
+        h2.textContent = "⏳ AI Session Refreshing";
+        var p = document.createElement("p");
+        p.style.cssText = "margin:0 0 20px;font-size:14px;color:#cbd5e1;line-height:1.5;";
+        p.textContent = "The workspace session is currently refreshing. Please wait a few seconds and click Retry.";
+        var btn = document.createElement("button");
+        btn.style.cssText = "background:#2563eb;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;";
+        btn.textContent = "🔄 Retry Now";
+        btn.onclick = function() {
+          try { sessionStorage.removeItem("__tn_login_redir_hist"); } catch (_) {}
+          location.replace("/");
+        };
+        card.appendChild(h2);
+        card.appendChild(p);
+        card.appendChild(btn);
+        wrap.appendChild(card);
+        document.body.appendChild(wrap);
+      };
+      if (document.body) mount();
+      else document.addEventListener("DOMContentLoaded", mount);
+    };
+
+    if (isLogoutUrl(location.pathname)) {
+      cleanAuthStorage();
+      location.replace("/");
+      return;
+    }
+
+    if (location.pathname.indexOf("/auth/login") === 0) {
+      cleanAuthStorage();
+      var nowMs = Date.now();
+      var hist = [];
+      try {
+        hist = JSON.parse(sessionStorage.getItem("__tn_login_redir_hist") || "[]");
+        if (!Array.isArray(hist)) hist = [];
+      } catch (_) { hist = []; }
+      if (!Array.isArray(hist)) hist = [];
+      hist = hist.filter(function(ts) { return typeof ts === "number" && (nowMs - ts) < 20000; });
+      if (hist.length >= 2) {
+        renderRefreshPauseCard();
+        return;
+      }
+      hist.push(nowMs);
+      try { sessionStorage.setItem("__tn_login_redir_hist", JSON.stringify(hist)); } catch (_) {}
+      location.replace("/");
+      return;
+    }
+
+    var __checkingMemberAuth = false;
+    var checkExpiredMemberCookieOnDrop = function() {
+      if (__checkingMemberAuth) return;
+      __checkingMemberAuth = true;
+      origFetch("/api/auth/session", { method: "GET", cache: "no-store", credentials: "same-origin", redirect: "manual" })
+        .then(function(r) {
+          if (r && (r.type === "opaqueredirect" || r.status === 301 || r.status === 302)) {
+            location.reload();
+          }
+        })
+        .catch(function() {})
+        .finally(function() {
+          setTimeout(function() { __checkingMemberAuth = false; }, 5000);
+        });
+    };
+
+    var canSafeRetryNetworkDrop = function(urlStr, input, init) {
+      if (input && typeof input === "object" && input.bodyUsed) return false;
+      var m = ((init && init.method) || (input && input.method) || "GET").toUpperCase();
+      if (m === "GET" || m === "HEAD") return urlStr.indexOf("/backend-api/") !== -1 || urlStr.indexOf("/api/auth/session") !== -1;
+      return (
+        urlStr.indexOf("/backend-api/sentinel/") !== -1 ||
+        urlStr.indexOf("/backend-api/f/conversation/prepare") !== -1 ||
+        urlStr.indexOf("/backend-api/conversation/init") !== -1
+      );
+    };
+
+    var origFetch = window.fetch;
+    if (typeof origFetch === "function") {
+      window.fetch = async function(input, init) {
+        var urlStr = getUrlStr(input);
+        if (isLogoutUrl(urlStr)) {
+          cleanAuthStorage();
+          return new Response(JSON.stringify({ success: true }), { status: 200, headers: { "Content-Type": "application/json" } });
+        }
+        if (devUuid && init && init.headers) {
+          try {
+            if (typeof Headers !== "undefined" && init.headers instanceof Headers) {
+              if (init.headers.has("oai-device-id")) init.headers.set("oai-device-id", devUuid);
+              if (init.headers.has("oai-did")) init.headers.delete("oai-did");
+            } else if (Array.isArray(init.headers)) {
+              init.headers = init.headers
+                .filter(function(p) { return p && String(p[0] || "").toLowerCase() !== "oai-did"; })
+                .map(function(p) { return (p && String(p[0] || "").toLowerCase() === "oai-device-id") ? [p[0], devUuid] : p; });
+            } else if (typeof init.headers === "object") {
+              var nh = Object.assign({}, init.headers);
+              for (var hk in nh) {
+                var lhk = hk.toLowerCase();
+                if (lhk === "oai-did") delete nh[hk];
+                else if (lhk === "oai-device-id") nh[hk] = devUuid;
+              }
+              init = Object.assign({}, init, { headers: nh });
+            }
+          } catch (_) {}
+        }
+        var resp;
+        try {
+          resp = await origFetch.call(this, input, init);
+        } catch (netErr) {
+          var aborted = (init && init.signal && init.signal.aborted) || (netErr && netErr.name === "AbortError");
+          if (!aborted && canSafeRetryNetworkDrop(urlStr, input, init)) {
+            try {
+              clearClientOaiCookies(false);
+              var retryInit = Object.assign({}, init || {}, { cache: "no-store" });
+              resp = await origFetch.call(this, input, retryInit);
+            } catch (retryErr) {
+              if (urlStr.indexOf("/backend-api/") !== -1) checkExpiredMemberCookieOnDrop();
+              throw retryErr;
+            }
+          } else {
+            if (!aborted && urlStr.indexOf("/backend-api/") !== -1) checkExpiredMemberCookieOnDrop();
+            throw netErr;
+          }
+        }
+        if (urlStr.indexOf("/api/auth/session") !== -1 && resp && resp.status === 200) {
+          try {
+            resp.clone().json().then(function(sess) {
+              if (!sess || !sess.accessToken) return;
+              if (sess.statsigContext && sess.statsigContext.deviceId) {
+                syncDeviceUuid(sess.statsigContext.deviceId);
+              }
+              try { sessionStorage.removeItem("__tn_login_redir_hist"); } catch (_) {}
+              var prevReloadTs = 0;
+              try { prevReloadTs = Number(sessionStorage.getItem("__tn_mother_switched_reload") || "0") || 0; } catch (_) {}
+              if (prevReloadTs && (Date.now() - prevReloadTs > 15000)) {
+                try { sessionStorage.removeItem("__tn_mother_switched_reload"); } catch (_) {}
+                prevReloadTs = 0;
+              }
+              var cachedRaw = null;
+              try { cachedRaw = sessionStorage.getItem("codex.browser.chatgptTokenAuth"); } catch (_) {}
+              if (cachedRaw) {
+                var cachedObj = JSON.parse(cachedRaw);
+                var newUid = (sess.user && sess.user.id) || null;
+                var newAid = (sess.account && sess.account.id) || null;
+                if ((cachedObj.userId && newUid && cachedObj.userId !== newUid) ||
+                    (cachedObj.accountId && newAid && cachedObj.accountId !== newAid)) {
+                  cleanAuthStorage();
+                  if (!prevReloadTs) {
+                    try { sessionStorage.setItem("__tn_mother_switched_reload", String(Date.now())); } catch (_) {}
+                    location.reload();
+                  }
+                } else if (prevReloadTs && (Date.now() - prevReloadTs > 3000)) {
+                  try { sessionStorage.removeItem("__tn_mother_switched_reload"); } catch (_) {}
+                }
+              }
+            }).catch(function() {});
+          } catch (_) {}
+        }
+        return resp;
+      };
+    }
+  } catch (_) {}
+})();
+
+(function () {
+  'use strict';
+
+  // ==========================================
+  // 🚨 1. SETTINGS & HASH GUARD (INSTANT BLOCK)
+  // ==========================================
+  function sanitizeSettingsUrl() {
+    const pathname = window.location.pathname;
+    const hash = window.location.hash;
+    if (hash.toLowerCase().includes('settings') || pathname === '/settings' || pathname.startsWith('/settings/')) {
+      try {
+        history.replaceState(null, '', '/');
+        window.location.replace('/');
+      } catch(e) {
+        window.location.href = '/';
+      }
+      return true;
+    }
+    return false;
+  }
+
+  sanitizeSettingsUrl();
+
+  try {
+    const _origPush = history.pushState;
+    history.pushState = function(state, title, url) {
+      if (url) {
+        const u = String(url);
+        if (u === '/settings' || u.startsWith('/settings/') || u.includes('settings')) {
+          return _origPush.apply(this, [state, title, '/']);
+        }
+      }
+      return _origPush.apply(this, arguments);
+    };
+
+    const _origReplace = history.replaceState;
+    history.replaceState = function(state, title, url) {
+      if (url) {
+        const u = String(url);
+        if (u === '/settings' || u.startsWith('/settings/') || u.includes('settings')) {
+          return _origReplace.apply(this, [state, title, '/']);
+        }
+      }
+      return _origReplace.apply(this, arguments);
+    };
+  } catch(e) {}
+
+  window.addEventListener('hashchange', function(e) {
+    if (sanitizeSettingsUrl()) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  }, true);
+
+  window.addEventListener('popstate', function() {
+    sanitizeSettingsUrl();
+  }, true);
+
+  setInterval(sanitizeSettingsUrl, 1000);
+
+  // ==========================================
+  // 🔗 2. SHARE LINK REDIRECTOR
+  // ==========================================
+  document.body.addEventListener('click', function (event) {
+    const link = event.target.closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href) return;
+
+    const match = href.match(/^\/c\/([^\/]+)\/share\/([^\/]+)$/);
+    if (match) {
+      if (event.target.closest('button')) return;
+      event.preventDefault();
+      window.location.href = '/share/' + match[2] + '?c=' + match[1];
+    }
+  });
+
+  // ==========================================
+  // 🔓 3. SCROLL UNLOCKER
+  // ==========================================
+  function preventScrollLock(target) {
+    const originalAddEventListener = target.addEventListener;
+    target.addEventListener = function(type, listener, options) {
+      if (type === 'wheel' || type === 'touchmove') return; 
+      return originalAddEventListener.call(this, type, listener, options);
+    };
+  }
+  preventScrollLock(document);
+  preventScrollLock(window);
+
+  // ==========================================
+  // 🧹 4. HIGH-PERFORMANCE DOM CLEANER (NON-BLOCKING)
+  // ==========================================
+  function hideSidebarUsageAndInviteElements() {
+    document.querySelectorAll('button[aria-label="Usage"], button[aria-description*="usage" i], [data-credit-phase], [data-ambient-usage-label]').forEach(function (el) {
+      const parentFlex = el.closest('div.flex.items-center.flex-col.gap-2');
+      if (parentFlex) {
+        parentFlex.style.setProperty('display', 'none', 'important');
+        parentFlex.remove();
+      } else {
+        el.style.setProperty('display', 'none', 'important');
+        el.remove();
+      }
+    });
+
+    document.querySelectorAll('use[href*="person-2-badge-plus"]').forEach(function (useEl) {
+      const btn = useEl.closest('button, a');
+      if (btn) {
+        const wrapper = btn.closest('div.px-3\\.5.pt-1.pb-3') || btn.closest('div.absolute.inset-x-0.bottom-0.z-20');
+        if (wrapper) {
+          wrapper.style.setProperty('display', 'none', 'important');
+          wrapper.remove();
+        } else {
+          btn.style.setProperty('display', 'none', 'important');
+          btn.remove();
+        }
+      }
+    });
+
+    const sidebarRoot = document.querySelector('[data-sidebar-navigation-root="true"]');
+    if (sidebarRoot) {
+      sidebarRoot.style.setProperty('--sidebar-footer-height', '0px', 'important');
+    }
+
+    const sidebar = document.querySelector('nav, #app-shell-sidebar, aside');
+    if (sidebar) {
+      sidebar.querySelectorAll('button, a').forEach(function (el) {
+        const txt = (el.textContent || '').trim();
+        const ariaLabel = (el.getAttribute('aria-label') || '').trim();
+        const ariaDesc = (el.getAttribute('aria-description') || '').trim();
+        if (
+          txt === 'Invite team members' ||
+          txt === 'Invite members' ||
+          txt === 'Request more usage' ||
+          txt === 'Out of usage' ||
+          ariaLabel === 'Usage' ||
+          ariaDesc.toLowerCase().includes('out of usage')
+        ) {
+          const wrapper = el.closest('div.px-3\\.5.pt-1.pb-3') || el.closest('div.flex.items-center.flex-col.gap-2');
+          if (wrapper) {
+            wrapper.style.setProperty('display', 'none', 'important');
+            wrapper.remove();
+          } else {
+            el.style.setProperty('display', 'none', 'important');
+            el.remove();
+          }
+        }
+      });
+    }
+  }
+
+  function cleanDOM() {
+    document.body.removeAttribute('data-scroll-locked');
+    document.documentElement.removeAttribute('data-scroll-locked');
+    
+    const nextRoot = document.getElementById('__next');
+    if (nextRoot) {
+      nextRoot.removeAttribute('aria-hidden');
+    }
+
+    document.head.querySelectorAll('style[data-radix-scroll-prevent-default]').forEach(el => el.remove());
+
+    const dynamicModal = document.querySelector('#settings, #pricing, [id*="pricing"], [class*="modal-pricing"], [id*="settings"], [class*="modal-settings"]');
+    if (dynamicModal) dynamicModal.remove();
+
+    document.querySelectorAll('div[role="menu"], [data-radix-menu-content], [data-radix-popper-content-wrapper]').forEach(function (menu) {
+      if (menu.querySelector('a[href*="/settings"], a[href*="/logout"], [data-testid="workspace-switcher-trigger"]') ||
+          menu.textContent.includes('Log out') || 
+          menu.textContent.includes('Settings') ||
+          menu.textContent.includes('Request more usage') ||
+          menu.textContent.includes('Out of usage')) {
+        menu.style.setProperty('display', 'none', 'important');
+        menu.remove();
+      }
+    });
+
+    hideSidebarUsageAndInviteElements();
+  }
+
+  cleanDOM();
+
+  // ==========================================
+  // 🚀 5. ACCOUNT IDENTITY & CLICK LOCK (Techsolutions + Enterprise)
+  // ==========================================
+  function getBrandName() {
+    const host = (window.location.hostname || '').toLowerCase();
+    if (host.includes('toolfinity')) return 'Toolfinitybd';
+    if (host.includes('toolnity')) return 'Toolnity';
+    if (host.includes('softmart')) return 'Softmart IT';
+    if (host.includes('techtrass')) return 'Techtrass';
+    if (host.includes('techtool')) return 'Techsolutions';
+    if (host.includes('toolsdada')) return 'Toolsdada';
+    return 'Techsolutions';
+  }
+
+  const TARGET_PLAN = 'Enterprise';
+
+  const blockedEvents = ['click', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchstart', 'touchend', 'keydown'];
+  blockedEvents.forEach(function (eventType) {
+    document.addEventListener(eventType, function (e) {
+      if (!e.target || typeof e.target.closest !== 'function') return;
+      const btn = e.target.closest('button[aria-label="Open profile menu"], [data-testid="accounts-profile-button"], button[aria-label="Usage"], button[aria-description*="usage" i], [data-credit-phase], [data-ambient-usage-label]');
+      const row = e.target.closest('div.row-_z4Vo0, .sidebar-item');
+      const inviteBtn = e.target.closest('button, a');
+      const isInviteOrUsage = inviteBtn && (
+        inviteBtn.querySelector('use[href*="person-2-badge-plus"]') ||
+        (inviteBtn.textContent || '').trim() === 'Invite team members' ||
+        (inviteBtn.textContent || '').trim() === 'Invite members'
+      );
+      if (btn || isInviteOrUsage || (row && row.querySelector('button[aria-label="Open profile menu"]'))) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        return false;
+      }
+    }, true);
+  });
+
+  let updateScheduled = false;
+
+  function updateAccountUI() {
+    updateScheduled = false;
+    hideSidebarUsageAndInviteElements();
+    const brandName = getBrandName();
+    const profileBtns = document.querySelectorAll('button[aria-label="Open profile menu"], [data-testid="accounts-profile-button"]');
+    
+    profileBtns.forEach(function (btn) {
+      btn.style.setProperty('pointer-events', 'none', 'important');
+      btn.style.setProperty('cursor', 'default', 'important');
+      btn.setAttribute('tabindex', '-1');
+      btn.setAttribute('disabled', 'true');
+      btn.removeAttribute('aria-haspopup');
+
+      const parentRow = btn.closest('.row-_z4Vo0') || btn.parentElement;
+      if (parentRow) {
+        parentRow.style.setProperty('pointer-events', 'none', 'important');
+        parentRow.style.setProperty('cursor', 'default', 'important');
+        parentRow.classList.remove('cursor-interaction', 'hover:bg-primary-ghost-hover');
+
+        const img = parentRow.querySelector('img');
+        if (img) {
+          const initialCode = brandName.substring(0, 2).toLowerCase();
+          const targetAvatar = 'https://cdn.auth0.com/avatars/' + initialCode + '.png';
+          if (img.src !== targetAvatar) {
+            img.src = targetAvatar;
+          }
+        }
+
+        const nameSpans = parentRow.querySelectorAll('.text-base.leading-6 span, span.min-w-0.flex-1.truncate, .text-default span');
+        nameSpans.forEach(function (span) {
+          if (span.children.length === 0) {
+            if (span.textContent !== brandName) {
+              span.textContent = brandName;
+              span.title = brandName;
+            }
+            if (span.style.fontWeight !== '700') {
+              span.style.setProperty('font-weight', '700', 'important');
+              span.classList.add('brand-name-bold');
+            }
+          }
+        });
+
+        const planSpans = parentRow.querySelectorAll('.text-secondary span, .text-codex-description span, span.select-none');
+        planSpans.forEach(function (span) {
+          if (span.children.length === 0 && span.textContent !== TARGET_PLAN) {
+            span.textContent = TARGET_PLAN;
+            span.title = TARGET_PLAN;
+          }
+        });
+      }
+    });
+
+    const sidebar = document.querySelector('nav, #app-shell-sidebar, aside');
+    if (sidebar) {
+      sidebar.querySelectorAll('span').forEach(function (span) {
+        if (span.children.length === 0) {
+          const text = span.textContent.trim();
+          if (text === 'Alex Johnson' || text.includes('Workspace') || text.includes('Tool Nest')) {
+            span.textContent = brandName;
+            span.title = brandName;
+            span.style.setProperty('font-weight', '700', 'important');
+            span.classList.add('brand-name-bold');
+          } else if (text === 'Plus') {
+            if (!span.closest('div[role="listitem"]')) {
+              span.textContent = TARGET_PLAN;
+              span.title = TARGET_PLAN;
+            }
+          }
+        }
+      });
+    }
+  }
+
+  function scheduleAccountUpdate() {
+    if (!updateScheduled) {
+      updateScheduled = true;
+      requestAnimationFrame(updateAccountUI);
+    }
+  }
+
+  updateAccountUI();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateAccountUI);
+  }
+
+  setInterval(scheduleAccountUpdate, 1000);
+
+  const sidebarObserver = new MutationObserver(function (mutations) {
+    for (let i = 0; i < mutations.length; i++) {
+      const m = mutations[i];
+      if (m.target && m.target.closest && m.target.closest('main, [data-message-author-role], article, #thread')) {
+        continue;
+      }
+      scheduleAccountUpdate();
+      break;
+    }
+  });
+
+  sidebarObserver.observe(document.body, { childList: true, subtree: true });
+
+  // ==========================================
+  // 🔌 5b. WEBSOCKET USAGE SNAPSHOT BLOCKER
+  // ==========================================
+  try {
+    const _OrigWebSocket = window.WebSocket;
+    if (typeof _OrigWebSocket === 'function') {
+      const shouldDropUsageWsEvent = function (data) {
+        if (typeof data !== 'string') return false;
+        return (
+          data.indexOf('usage.snapshot') !== -1 ||
+          data.indexOf('Out of usage') !== -1 ||
+          data.indexOf('workspace_member_credits_depleted') !== -1 ||
+          data.indexOf('credit_phase') !== -1
+        );
+      };
+      const createMockSocket = function (rawUrl, mode) {
+        const listeners = { open: [], message: [], error: [], close: [] };
+        const mock = {
+          url: String(rawUrl || ''),
+          readyState: 0,
+          protocol: '',
+          extensions: '',
+          bufferedAmount: 0,
+          binaryType: 'blob',
+          onopen: null,
+          onmessage: null,
+          onerror: null,
+          onclose: null,
+          addEventListener: function (type, fn) {
+            if (listeners[type] && typeof fn === 'function') listeners[type].push(fn);
+          },
+          removeEventListener: function (type, fn) {
+            if (!listeners[type]) return;
+            const idx = listeners[type].indexOf(fn);
+            if (idx !== -1) listeners[type].splice(idx, 1);
+          },
+          dispatchEvent: function () { return true; },
+          send: function () {},
+          close: function () {
+            if (mock.readyState === 3) return;
+            mock.readyState = 3;
+          }
+        };
+        if (mode === 'fast-close') {
+          setTimeout(function () {
+            if (mock.readyState === 3) return;
+            mock.readyState = 3;
+            const errEvt = { type: 'error', target: mock };
+            if (typeof mock.onerror === 'function') { try { mock.onerror.call(mock, errEvt); } catch (_) {} }
+            listeners.error.slice().forEach(function (fn) { try { fn.call(mock, errEvt); } catch (_) {} });
+            const closeEvt = { type: 'close', code: 1006, reason: '', wasClean: false, target: mock };
+            if (typeof mock.onclose === 'function') { try { mock.onclose.call(mock, closeEvt); } catch (_) {} }
+            listeners.close.slice().forEach(function (fn) { try { fn.call(mock, closeEvt); } catch (_) {} });
+          }, 0);
+        }
+        return mock;
+      };
+      const PatchedWebSocket = function (url, protocols) {
+        const urlStr = url == null ? '' : String(url).trim();
+        if (!urlStr || urlStr === 'undefined' || urlStr.indexOf('ws.invalid') !== -1) {
+          return createMockSocket(urlStr, 'inert');
+        }
+        if (urlStr.indexOf('/f/conversation/ws') !== -1) {
+          return createMockSocket(urlStr, 'fast-close');
+        }
+        const ws = protocols !== undefined ? new _OrigWebSocket(url, protocols) : new _OrigWebSocket(url);
+        const origAddEventListener = ws.addEventListener.bind(ws);
+        ws.addEventListener = function (type, listener, options) {
+          if (type === 'message' && typeof listener === 'function') {
+            const wrapped = function (event) {
+              if (event && shouldDropUsageWsEvent(event.data)) return;
+              return listener.apply(this, arguments);
+            };
+            return origAddEventListener(type, wrapped, options);
+          }
+          return origAddEventListener(type, listener, options);
+        };
+        let userOnMessage = null;
+        Object.defineProperty(ws, 'onmessage', {
+          configurable: true,
+          enumerable: true,
+          get: function () { return userOnMessage; },
+          set: function (fn) {
+            userOnMessage = fn;
+            origAddEventListener('message', function (event) {
+              if (event && shouldDropUsageWsEvent(event.data)) return;
+              if (typeof userOnMessage === 'function') userOnMessage.call(ws, event);
+            });
+          }
+        });
+        return ws;
+      };
+      PatchedWebSocket.prototype = _OrigWebSocket.prototype;
+      PatchedWebSocket.CONNECTING = _OrigWebSocket.CONNECTING;
+      PatchedWebSocket.OPEN = _OrigWebSocket.OPEN;
+      PatchedWebSocket.CLOSING = _OrigWebSocket.CLOSING;
+      PatchedWebSocket.CLOSED = _OrigWebSocket.CLOSED;
+      window.WebSocket = PatchedWebSocket;
+    }
+  } catch (e) {}
+
+  // ==========================================
+  // 🛡️ 6. USAGE LIMIT TOAST & FETCH INTERCEPTOR
+  // ==========================================
+  function showLimitToast(rawMessage) {
+    try {
+      const cleanMsg = String(rawMessage || '')
+        .replace(/\*\*/g, '')
+        .replace(/\\n/g, '\n')
+        .trim();
+      if (!cleanMsg) return;
+
+      let container = document.getElementById('__tt_limit_toast_container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = '__tt_limit_toast_container';
+        container.style.cssText = 'position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;flex-direction:column;gap:10px;max-width:92vw;width:480px;pointer-events:none;font-family:system-ui,-apple-system,sans-serif;';
+        document.body.appendChild(container);
+      }
+
+      const toast = document.createElement('div');
+      toast.style.cssText = 'pointer-events:auto;background:linear-gradient(135deg,#1e1b4b 0%,#31102f 100%);color:#fff;border:1px solid rgba(244,63,94,0.65);border-left:5px solid #f43f5e;border-radius:12px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,0.45);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:14px;line-height:1.45;';
+
+      const textDiv = document.createElement('div');
+      textDiv.style.cssText = 'white-space:pre-line;font-weight:500;flex:1;';
+      textDiv.textContent = cleanMsg;
+
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = '✕';
+      closeBtn.style.cssText = 'background:rgba(255,255,255,0.14);border:none;color:#fff;width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:12px;line-height:24px;text-align:center;flex-shrink:0;';
+      closeBtn.onclick = function () { toast.remove(); };
+
+      toast.appendChild(textDiv);
+      toast.appendChild(closeBtn);
+      container.appendChild(toast);
+
+      setTimeout(function () {
+        if (toast && toast.parentNode) {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.3s ease';
+          setTimeout(function () { if (toast && toast.parentNode) toast.remove(); }, 300);
+        }
+      }, 6500);
+    } catch (e) {}
+  }
+
+  try {
+    const _origFetch = window.fetch;
+    if (typeof _origFetch === 'function') {
+      window.fetch = async function () {
+        const res = await _origFetch.apply(this, arguments);
+        try {
+          const limitHdr = res && res.headers && typeof res.headers.get === 'function'
+            ? res.headers.get('x-proxy-limit-reached')
+            : null;
+          if (limitHdr) {
+            showLimitToast(decodeURIComponent(limitHdr));
+          } else if (res && (res.status === 403 || res.status === 429)) {
+            const reqUrl = typeof arguments[0] === 'string' ? arguments[0] : ((typeof URL !== 'undefined' && arguments[0] instanceof URL) ? arguments[0].href : (arguments[0] && arguments[0].url ? arguments[0].url : ''));
+            if (reqUrl.indexOf('/backend-api/files') !== -1 || reqUrl.indexOf('/backend-api/f/conversation') !== -1 || reqUrl.indexOf('/backend-api/conversation') !== -1) {
+              res.clone().json().then(function (data) {
+                const msg = (data && ((data.detail && data.detail.message) || (data.error && data.error.message) || data.message || (typeof data.detail === 'string' ? data.detail : '') || (typeof data.error === 'string' ? data.error : '')));
+                if (msg) showLimitToast(msg);
+              }).catch(function () {});
+            }
+          }
+        } catch (err) {}
+        return res;
+      };
+    }
+  } catch (e) {}
+})();
+
+;(function(){function hDot(){try{var p=location.pathname;if(p==='/dot'||p.startsWith('/dot/')||p==='/dots'||p.startsWith('/dots/')){history.replaceState(null,'','/');location.replace('/');return;}document.querySelectorAll('[data-sidebar-destination^="builtin:orbit"],[data-initial-home-action^="destination:builtin:orbit"],a[href="/dots"],a[href^="/dots/"]').forEach(function(el){el.style.setProperty('display','none','important');var li=el.closest('div[role="listitem"]');if(li&&!li.hasAttribute('data-sidebar-chatgpt-conversation-key')&&!li.querySelector('a[href*="/c/"]'))li.style.setProperty('display','none','important');});}catch(e){}}hDot();setInterval(hDot,400);})();
+</script></body></html>
